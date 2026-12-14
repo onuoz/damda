@@ -18,7 +18,7 @@ Prices marked ≈ are rough guides. Product drawings are illustrations, not bran
 
 Food photos are from [Wikimedia Commons](https://commons.wikimedia.org), used under the licenses below. Each photo links to its source in the app.
 
-- Asian pears · [source](https://commons.wikimedia.org/wiki/File:Asian_pear_CDC.jpg) · CDC · Public domain
+- Asian pears · [source](https://commons.wikimedia.org/wiki/File:Pyrus_pyrifolia.jpg) · JJ Harrison · CC BY-SA 3.0
 - Bingsu · [source](https://commons.wikimedia.org/wiki/File:Green_tea_bingsu_0a.jpg) · CYAN · CC BY-SA 4.0
 - Blue crab (gejang) · [source](https://commons.wikimedia.org/wiki/File:Korean_seafood-Gejang-01.jpg) · shizu k · CC BY-SA 2.0
 - Cockles · [source](https://commons.wikimedia.org/wiki/File:Kkomak-muchim.jpg) · 박家상민 · CC BY 4.0
