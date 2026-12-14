@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>damda</title>
+<meta name="claude:search" content="A mobile shopping guide app for visitors to Korea. Answer four quick questions and it builds a short shopping list across Olive Young, convenience stores and Daiso, checks trip dates against sale days, and shows Korean product and food names to show staff. Includes a weekly new-launch feed and a month-by-month seasonal food guide.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#FAF7F2,#15130F);--card:light-dark(#FFFFFF,#211E19);--ink:light-dark(#1B1A17,#F3EEE6);--ink2:light-dark(#4A453E,#D2CBBF);--mute:light-dark(#6B655C,#ABA396);--line:light-dark(#ECE6DC,#36312A);--line2:light-dark(#E4DED3,#433D35);--soft:light-dark(#F1EDE6,#2A2620);--acc:#D2361F;--acc-ink:light-dark(#C2311B,#FF8F76);--inv:light-dark(#1B1A17,#F3EEE6);--on-inv:light-dark(#FFFFFF,#1B1A17);--inv-mute:light-dark(#D9D4CB,#4A453E);--good:light-dark(#E3EFE9,#1D3B31);--good-ink:light-dark(#17463A,#A6DCC6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Plus Jakarta Sans','IBM Plex Sans KR',system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p{margin:0}button,input{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0;padding:0}
+.ko{font-family:'IBM Plex Sans KR','Plus Jakarta Sans',sans-serif}
+:focus-visible{outline:3px solid var(--acc-ink);outline-offset:2px;border-radius:8px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body data-route="home">
+<style>
+#app{max-width:560px;margin:0 auto;min-height:100dvh;position:relative}
+.view{padding:16px 20px 120px;display:flex;flex-direction:column;gap:18px}
+.row{display:flex;align-items:center;gap:12px}.between{justify-content:space-between}.col{display:flex;flex-direction:column}
+.brand{display:flex;align-items:center;gap:8px;font-size:21px;font-weight:800;letter-spacing:-.5px}
+.seal{width:30px;height:30px;border-radius:8px;background:var(--acc);color:#fff;display:grid;place-items:center;font:18px/1 'Black Han Sans','IBM Plex Sans KR',sans-serif}
+.pill{min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line2);background:var(--card);font-size:14px;font-weight:700;display:inline-flex;align-items:center;gap:7px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px}
+.hero{background:var(--inv);color:var(--on-inv);border-radius:24px;padding:24px 22px;display:flex;flex-direction:column;gap:12px}
+.hero small{font-size:14px;font-weight:700;color:var(--inv-mute)}
+.hero h1{font-size:clamp(30px,8vw,40px);line-height:1.08;font-weight:800;letter-spacing:-.8px}
+.hero p{font-size:16px;color:var(--inv-mute)}
+.btn{min-height:52px;border-radius:14px;padding:0 20px;font-size:16px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn.acc{background:var(--acc);color:#fff}.btn.inv{background:var(--inv);color:var(--on-inv)}.btn.ghost{border:1px solid var(--line2);background:var(--card);min-height:44px;font-size:14px;padding:0 16px;border-radius:12px}
+.link{min-height:44px;color:var(--acc-ink);font-size:14px;font-weight:700;padding:0 4px}
+h1.page{font-size:30px;line-height:1.1;font-weight:800;letter-spacing:-.6px}
+h2.sec{font-size:18px;font-weight:800}
+.eyebrow{font-size:14px;font-weight:700;color:var(--mute)}
+.lead{font-size:15px;color:var(--mute)}
+.mute{color:var(--mute)}.small{font-size:13px}.tiny{font-size:13px;color:var(--mute)}
+.strip{display:flex;gap:12px;overflow-x:auto;scrollbar-width:none;margin:0 -20px;padding:0 20px 4px;scroll-snap-type:x mandatory}.strip>*{flex:none;scroll-snap-align:start}
+.tile{flex:none;display:grid;place-items:center;border-radius:14px;overflow:hidden}.tile img{width:100%;height:100%;object-fit:cover}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:3px 8px;border-radius:999px;white-space:nowrap}
+.t-new{background:light-dark(#FBE4DF,#4A2018);color:light-dark(#B42B17,#FFB4A3)}.t-deal,.t-gift{background:var(--good);color:var(--good-ink)}.t-award{background:light-dark(#F6EFD9,#3D3315);color:light-dark(#7A5A0A,#F0D58A)}.t-spot,.t-added{background:light-dark(#E6ECF7,#1E2A45);color:light-dark(#2F4FA8,#A9BEF2)}.t-pre,.t-only{background:var(--soft);color:var(--ink2)}.t-trend{background:light-dark(#ECE7F4,#2E2640);color:light-dark(#5B4A8A,#CBBDF0)}.t-plain{background:var(--soft);color:var(--ink2)}
+.note{border-radius:16px;padding:14px 16px;display:flex;gap:10px;align-items:flex-start;font-size:15px;line-height:1.45}
+.note.good{background:var(--good);color:var(--good-ink)}.note.plain{background:var(--soft);color:var(--ink2)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line2);background:var(--card);font-size:15px;font-weight:600;display:inline-flex;align-items:center;gap:6px}
+.chip[aria-pressed=true]{background:var(--inv);color:var(--on-inv);border-color:var(--inv)}
+.opt{width:100%;min-height:60px;padding:12px 16px;border-radius:16px;border:1.5px solid var(--line2);background:var(--card);text-align:left;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.opt[aria-pressed=true]{background:var(--inv);color:var(--on-inv);border-color:var(--inv)}.opt[aria-pressed=true] .mute{color:var(--inv-mute)}
+.bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;border-radius:4px;background:var(--acc)}
+input[type=date]{width:100%;min-height:52px;border:1px solid var(--line2);border-radius:14px;background:var(--card);padding:0 12px;font-size:16px;font-weight:600}
+.item{position:relative;display:flex;gap:12px;padding:14px}
+.x{position:absolute;top:4px;right:4px;width:44px;height:44px;display:grid;place-items:center;color:var(--mute)}
+.seg{display:flex;gap:4px;padding:4px;border-radius:14px;background:var(--soft)}.seg button{flex:1;min-height:44px;border-radius:10px;font-size:14px;font-weight:700;color:var(--mute)}.seg button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgb(0 0 0/.14)}
+.check{width:48px;height:48px;flex:none;border-radius:14px;border:2px solid var(--line2);display:grid;place-items:center;color:var(--line2)}.check[aria-pressed=true]{background:#1F5C4A;border-color:#1F5C4A;color:#fff}
+.done .dim{opacity:.55}.done .ko.big{text-decoration:line-through}
+.sticky{position:sticky;bottom:88px;z-index:2}
+#tabs{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+#tabs div{max-width:560px;margin:0 auto;display:flex;padding:6px 8px 10px}
+#tabs button{flex:1;min-height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:13px;font-weight:700;color:var(--mute);position:relative}
+#tabs button[aria-current=page]{color:var(--acc-ink)}
+#tabs b{position:absolute;top:4px;left:calc(50% + 6px);min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--acc);color:#fff;font-size:11px;display:grid;place-items:center}
+#tabs b[hidden]{display:none}
+body[data-route=quiz] #tabs,body[data-route=shop] #tabs{display:none}
+#sheet{position:fixed;inset:0;z-index:10;background:rgb(27 26 23/.55);display:none;align-items:flex-end;justify-content:center}
+#sheet.open{display:flex}
+#sheet>div{width:100%;max-width:560px;background:var(--card);border-radius:28px 28px 0 0;padding:12px 24px calc(24px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;max-height:92dvh;overflow:auto}
+.say{width:100%;background:var(--soft);border-radius:18px;padding:14px 16px;display:flex;flex-direction:column;gap:12px;text-align:center}
+.say b{display:block;font-size:24px;font-weight:700}.say hr{border:0;height:1px;background:var(--line2);margin:0}
+</style>
+
+<div id="app">
+<main id="view" class="view">
+<div class="brand"><span class="seal" aria-hidden="true">담</span>damda</div>
+<p class="lead">Loading your Korea shopping list…</p>
+</main>
+</div>
+
+<nav id="tabs" aria-label="Main"><div>
+<button type="button" data-act="go" data-arg="home"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l8-6.5 8 6.5V19a2 2 0 0 1-2 2h-3.5v-6h-5v6H6a2 2 0 0 1-2-2z"/></svg>Home</button>
+<button type="button" data-act="go" data-arg="new"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></svg>New</button>
+<button type="button" data-act="go" data-arg="eat"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11h17a8.5 8.5 0 0 1-17 0z"/><path d="M9 3.5c-1 1.5 1 2.5 0 4M14 3.5c-1 1.5 1 2.5 0 4"/></svg>Eat</button>
+<button type="button" data-act="go" data-arg="list"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V7a3 3 0 0 1 6 0v1"/></svg>My list<b id="badge" hidden></b></button>
+</div></nav>
+
+<div id="sheet" role="dialog" aria-modal="true" aria-label="Show this to staff"><div id="sheetBox"></div></div>
+
+<script>
+{
+const S = {
+  bottle: ['M18 22a6 6 0 0 1 6-6h16a6 6 0 0 1 6 6v28a6 6 0 0 1-6 6H24a6 6 0 0 1-6-6z', 'M26 10a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v6H26z', 'M23 30h18v12H23z'],
+  dropper: ['M20 25a5 5 0 0 1 5-5h14a5 5 0 0 1 5 5v26a5 5 0 0 1-5 5H25a5 5 0 0 1-5-5z', 'M28 7a4 4 0 0 1 8 0v7h3v6H25v-6h3z', 'M24 32h16v12H24z'],
+  tube: ['M19 8h26l-3 38H22z', 'M23 46h18v8a2 2 0 0 1-2 2H25a2 2 0 0 1-2-2z', 'M25 18h14v14H25z'],
+  jar: ['M16 26h32v20a8 8 0 0 1-8 8H24a8 8 0 0 1-8-8z', 'M14 19a3 3 0 0 1 3-3h30a3 3 0 0 1 3 3v7H14z', 'M22 32h20v10H22z'],
+  mask: ['M16 12l4-4 4 4 4-4 4 4 4-4 4 4 4-4 4 4v44H16z', 'M23 31a9 9 0 1 0 18 0a9 9 0 1 0-18 0z', 'M22 46h20v4H22z'],
+  compact: ['M10 37a22 10 0 1 0 44 0a22 10 0 1 0-44 0z', 'M12 30a20 9 0 1 0 40 0a20 9 0 1 0-40 0z', 'M24 30a8 3.5 0 1 0 16 0a8 3.5 0 1 0-16 0z'],
+  tint: ['M24 27h16v26a3 3 0 0 1-3 3H27a3 3 0 0 1-3-3z', 'M25 9a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v18H25z', 'M27 35h10v12H27z'],
+  lashes: ['M10 22a2 2 0 0 1 2-2h40a2 2 0 0 1 2 2v24a2 2 0 0 1-2 2H12a2 2 0 0 1-2-2z', 'M17 27h30v14H17z', 'M20 37q12-9 24 0v2q-12-8-24 0z'],
+  pot: ['M20 26c0-4 4-6 4-9h16c0 3 4 5 4 9v22a8 8 0 0 1-8 8H28a8 8 0 0 1-8-8z', 'M24 9h16v8H24z', 'M22 34h20v10H22z'],
+  cup: ['M14 20h36l-4 33a3 3 0 0 1-3 3H21a3 3 0 0 1-3-3z', 'M12 16a2 2 0 0 1 2-2h36a2 2 0 0 1 2 2v4H12z', 'M20 29h24v11H20z'],
+  bag: ['M18 14h28l2 6v30l-2 6H18l-2-6V20z', 'M18 8h28v6H18z', 'M22 26h20v14H22z'],
+  box: ['M8 28h48v20a4 4 0 0 1-4 4H12a4 4 0 0 1-4-4z', 'M8 24a4 4 0 0 1 4-4h40a4 4 0 0 1 4 4v4H8z', 'M12 32h18v16H12zM34 32h18v7H34zM34 41h18v7H34z'],
+  cake: ['M12 34h40v18a3 3 0 0 1-3 3H15a3 3 0 0 1-3-3z', 'M12 34c0-7 8-11 20-11s20 4 20 11z', 'M30 10h4v12h-4z'],
+  roller: ['M18 16a4 4 0 0 1 4-4h20a4 4 0 0 1 4 4v32a4 4 0 0 1-4 4H22a4 4 0 0 1-4-4z', 'M18 22h28v3H18zM18 31h28v3H18zM18 40h28v3H18z', ''],
+  trophy: ['M28 36h8v8h6v8H22v-8h6z', 'M20 10h24v14a12 12 0 0 1-24 0z', 'M28 15h8v4h-8z'],
+  icecream: ['M21 31h22L32 57z', 'M20 31a12 12 0 0 1 24 0z', 'M27 23a3 3 0 1 0 6 0a3 3 0 1 0-6 0z'],
+  spark: ['M32 8l5.5 15 15.5 1.5-12 10 4 15.5-13-8.5-13 8.5 4-15.5-12-10 15.5-1.5z', '', ''],
+  fish: ['M6 32c8-12 30-15 42-4l10-9v26l-10-9c-12 11-34 8-42-4z', 'M15 29a3 3 0 1 0 6 0a3 3 0 1 0-6 0z', 'M26 22l8-7 4 10z'],
+  shell: ['M8 40c0-16 11-28 24-28s24 12 24 28c-7 7-41 7-48 0z', 'M12 44c7 6 33 6 40 0v4c-7 6-33 6-40 0z', 'M31 16h2v27h-2zM21 21l2-1 7 23h-2zM43 21l-2-1-7 23h2z'],
+  berry: ['M14 26c0-4 4-6 8-6h20c4 0 8 2 8 6 0 14-10 30-18 30S14 40 14 26z', 'M19 22l7-11 6 6 6-6 7 11z', 'M23 29h2v3h-2zM31 33h2v3h-2zM39 29h2v3h-2zM27 41h2v3h-2zM35 41h2v3h-2zM31 48h2v3h-2z'],
+  citrus: ['M12 37a20 19 0 1 0 40 0a20 19 0 1 0-40 0z', 'M31 18c1-8 9-12 15-10-2 7-9 11-15 10z', 'M19 31a5 3 0 1 0 10 0a5 3 0 1 0-10 0z'],
+  crab: ['M12 38c0-9 9-15 20-15s20 6 20 15-9 11-20 11-20-2-20-11z', 'M5 14l9 2 6 10-3 2-6-7-7-1zM59 14l-9 2-6 10 3 2 6-7 7-1zM12 44l-6 6 2 2 7-5zM52 44l6 6-2 2-7-5z', 'M26 30a2 2 0 1 0 4 0a2 2 0 1 0-4 0zM34 30a2 2 0 1 0 4 0a2 2 0 1 0-4 0z'],
+  bowl: ['M8 30h48c0 14-11 24-24 24S8 44 8 30z', 'M13 30c2-8 10-12 19-12s17 4 19 12z', 'M18 38h28v3H18z'],
+  potato: ['M8 38c0-10 13-20 27-20 11 0 19 4 19 12 0 10-13 20-27 20-11 0-19-4-19-12z', 'M51 26l6-7 3 3-7 6z', 'M20 36h5v2h-5zM33 30h5v2h-5zM40 38h5v2h-5z'],
+  mushroom: ['M26 34h12v18a3 3 0 0 1-3 3h-6a3 3 0 0 1-3-3z', 'M9 35c0-13 10-23 23-23s23 10 23 23z', 'M20 26a3 3 0 1 0 6 0a3 3 0 1 0-6 0zM34 20a3 3 0 1 0 6 0a3 3 0 1 0-6 0z'],
+  melon: ['M8 26h48c0 17-11 28-24 28S8 43 8 26z', 'M8 26h48v5H8z', 'M22 36l2 4-3 1zM32 40l2 4-3 1zM42 36l2 4-3 1z'],
+  greens: ['M31 56C18 48 12 36 14 18c11 5 17 18 17 38zM33 56c13-8 19-20 17-38-11 5-17 18-17 38z', 'M31 28h2v28h-2z', ''],
+  octopus: ['M18 30a14 15 0 1 1 28 0v4H18z', 'M18 34h5v14l-2.5 5-2.5-5zM26 34h5v17l-2.5 4-2.5-4zM33 34h5v17l-2.5 4-2.5-4zM41 34h5v14l-2.5 5-2.5-5z', 'M25 24a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0-5 0zM34 24a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0-5 0z'],
+  shrimp: ['M16 22c10-10 30-8 37 5 6 11-1 23-12 23-7 0-9-7-4-11 6-5 1-13-8-13-6 0-10 3-13 4z', 'M8 18l9-6 3 11z', 'M30 19l3 1-2 8-3-1zM40 22l3 2-4 7-2-2z']
+};
+
+// photo: add a data: URI or a file path here once a licensed photo is available; credit is shown under it
+const P = [
+  { id: 'bd', store: 'oy', cat: 'skincare', slot: 'mask', en: 'Biodance Real Deep Mask, 8 sheets', ko: '바이오던스 리얼 딥 마스크 7+1', price: 35000, exact: true, concerns: ['dullness', 'dryness'], gift: true, award: true, why: 'Overnight gel mask that turns clear as it soaks in. Top gel mask of the 2026 Awards.', shape: 'mask', tint: '#F3E6EF', ink: '#A0638B' },
+  { id: 'mh', store: 'oy', cat: 'skincare', slot: 'mask', en: 'Mediheal Essential Mask', ko: '메디힐 에센셜 마스크팩', price: 2000, exact: true, unit: 'a sheet', concerns: ['dryness', 'dullness'], gift: true, why: "Olive Young's #1 sheet mask for 15 years running. Grab a stack for gifts.", shape: 'mask', tint: '#E6F0EC', ink: '#4F8A74' },
+  { id: 'td', store: 'oy', cat: 'skincare', slot: 'serum', en: 'Torriden DIVE-IN Serum', ko: '토리든 다이브인 세럼', price: 22000, skins: ['dry', 'combo', 'sensitive', 'unsure'], concerns: ['dryness', 'dullness'], why: 'Watery hyaluronic serum that sinks in fast. Made for dry winter air.', shape: 'dropper', tint: '#E2F1F4', ink: '#3F8FA0' },
+  { id: 'ln', store: 'oy', cat: 'skincare', slot: 'lip', en: 'Laneige Lip Sleeping Mask', ko: '라네즈 립 슬리핑 마스크', price: 23000, exact: true, concerns: ['dryness'], gift: true, award: true, why: 'Overnight lip balm in a gift-ready 20g size. A 2026 Awards winner.', shape: 'jar', tint: '#F7E3E7', ink: '#C0566E' },
+  { id: 'rl', store: 'oy', cat: 'skincare', slot: 'toner', en: 'Round Lab 1025 Dokdo Toner', ko: '라운드랩 1025 독도 토너', price: 25000, skins: ['dry', 'combo', 'sensitive', 'unsure'], concerns: ['dryness', 'redness'], why: 'Gentle toner Koreans keep repurchasing. The safe pick if you are not sure.', shape: 'bottle', tint: '#E3EEF6', ink: '#5D86A8' },
+  { id: 'ae', store: 'oy', cat: 'skincare', slot: 'cream', en: 'Aestura AtoBarrier365 Cream', ko: '에스트라 아토베리어365 크림', price: 31000, skins: ['dry', 'sensitive'], concerns: ['dryness', 'redness'], why: 'Barrier cream from a derma brand. Calms dry, cranky winter skin.', shape: 'jar', tint: '#EEF0F2', ink: '#7A8794' },
+  { id: 'an', store: 'oy', cat: 'skincare', slot: 'toner', en: 'Anua Heartleaf 77% Soothing Toner', ko: '아누아 어성초 77 수딩 토너', price: 28000, skins: ['oily', 'combo', 'sensitive'], concerns: ['breakouts', 'redness'], why: 'Calming heartleaf toner for skin that breaks out or turns red easily.', shape: 'bottle', tint: '#EAF2E3', ink: '#6E9152' },
+  { id: 'bp', store: 'oy', cat: 'skincare', slot: 'cleanser', en: 'Beplain Mung Bean Cleansing Foam', ko: '비플레인 녹두 약산성 클렌징폼', price: 26000, exact: true, skins: ['oily', 'combo', 'sensitive'], concerns: ['breakouts', 'pores'], why: 'Low pH foam that cleans without the tight feeling. Tagged #1 in cleansing this month.', shape: 'tube', tint: '#E8F1E0', ink: '#5F8F3E' },
+  { id: 'bj', store: 'oy', cat: 'skincare', slot: 'sun', en: 'Beauty of Joseon Relief Sun', ko: '조선미녀 맑은쌀 선크림', price: 18000, concerns: ['sun'], gift: true, why: 'Light rice sunscreen with no white cast. Feels like a moisturizer.', shape: 'tube', tint: '#F6EEDD', ink: '#B48A3C' },
+  { id: 'rn', store: 'oy', cat: 'makeup', slot: 'tint', en: 'rom&nd Juicy Lasting Tint', ko: '롬앤 쥬시 래스팅 틴트', price: 13000, gift: true, why: 'Glossy lip tint in dozens of shades. Easy gift, easy to pack.', shape: 'tint', tint: '#F9E4E1', ink: '#C9524A' },
+  { id: 'cr', store: 'oy', cat: 'makeup', slot: 'lash', en: 'Coringco No-Glue Lashes', ko: '코링코 톡톡하라 노글루 속눈썹', price: 20000, exact: true, award: true, why: 'Press-on lashes, no glue needed. Top lashes of the 2026 Awards.', shape: 'lashes', tint: '#ECE7F4', ink: '#6F5C99' },
+  { id: 'at', store: 'oy', cat: 'makeup', slot: 'powder', en: 'About Tone Blur Powder Pact', ko: '어바웃톤 블러 파우더 팩트', price: 14000, exact: true, skins: ['oily', 'combo'], concerns: ['pores'], award: true, why: 'Pocket powder that blurs shine and pores. A 2026 Awards winner.', shape: 'compact', tint: '#F4ECE6', ink: '#A77C62' },
+  { id: 'bm', store: 'cvs', cat: 'snacks', slot: 'drink', en: 'Binggrae Banana Milk', ko: '빙그레 바나나맛우유', price: 1800, classic: true, why: 'The drink almost every visitor tries first. Sold in every store.', shape: 'pot', tint: '#FBF1D3', ink: '#C9971A' },
+  { id: 'sm', store: 'cvs', cat: 'snacks', slot: 'drink', en: 'Binggrae Strawberry Milk', ko: '빙그레 딸기맛우유', price: 1800, classic: true, why: 'Pink, sweet and all over Xiaohongshu must-buy lists.', shape: 'pot', tint: '#FBE3E7', ink: '#D0647A' },
+  { id: 'sr', store: 'cvs', cat: 'snacks', slot: 'hot', en: 'Ottogi Sesame Ramen, cup', ko: '오뚜기 참깨라면', price: 1600, classic: true, why: 'Nutty, spicy and a regular on visitor must-buy lists. Use the store’s hot water.', shape: 'cup', tint: '#FBE9DC', ink: '#C8693A' },
+  { id: 'hb', store: 'cvs', cat: 'snacks', slot: 'snack', en: 'HBAF Wasabi Almonds', ko: '바프 와사비맛 아몬드', price: 2500, classic: true, gift: true, why: 'Crunchy, sealed and easy to gift. Comes in small and big packs.', shape: 'bag', tint: '#EEF3DF', ink: '#7C9A3C' },
+  { id: 'yk', store: 'cvs', cat: 'snacks', slot: 'hot', en: 'Sung Si-kyung Yukgaejang Ramen', ko: '성시경 육개장라면', price: 3900, exact: true, isNew: true, only: '7-Eleven only', why: 'New this month. Spicy beef soup ramen piled with beef and bean sprouts.', shape: 'cup', tint: '#FBE1DA', ink: '#C2412C' },
+  { id: 'el', store: 'cvs', cat: 'snacks', slot: 'hot', en: 'Edward Lee BBQ Chicken Steak Box', ko: '에드워드 리 BBQ 치킨 스테이크 도시락', price: 5900, exact: true, isNew: true, only: 'GS25 only', why: 'Chef Edward Lee’s year-end lunch box with chicken steak, eggs and kimchi.', shape: 'box', tint: '#F4ECE1', ink: '#9C7650' },
+  { id: 'ck', store: 'cvs', cat: 'snacks', slot: 'cake', en: 'Maeil Pure Milk Christmas Cake', ko: '매일 순우유케이크', price: 18800, exact: true, feedOnly: true, only: 'GS25 pre-order', why: 'Snowy milk cream cake. Pre-order in the GS app by Dec 15.', shape: 'cake', tint: '#F5F1EA', ink: '#B39C7D' },
+  { id: 'vt', store: 'daiso', cat: 'daiso', slot: 'mask', en: 'VT PDRN Glow Sheet Mask', ko: 'VT PDRN 광채 시트마스크', price: 1000, exact: true, concerns: ['dullness'], gift: true, why: 'A ₩1,000 mask with PDRN, one of the most talked about ingredients right now.', shape: 'mask', tint: '#E5ECF8', ink: '#5B76B8' },
+  { id: 'sg', store: 'daiso', cat: 'daiso', slot: 'pad', en: 'Mamicare Sea Grape Skin Pad', ko: '마미케어 바다포도 스킨팩', price: 3000, concerns: ['dryness'], gift: true, why: 'Toner pads you just peel and place. Visitors say they make great small gifts.', shape: 'jar', tint: '#E1F2EE', ink: '#3E8F7E' },
+  { id: 'hr', store: 'daiso', cat: 'daiso', slot: 'hair', en: 'Heat Hair Rollers', ko: '열전도 헤어롤', price: 1000, exact: true, why: 'For soft, lifted K-drama bangs. Use with a hair dryer.', shape: 'roller', tint: '#F1EEF7', ink: '#8072A8' }
+];
+
+const F = [
+  { store: '7-Eleven', filter: 'cvs', date: 'Dec 10', tag: 'New', tone: 'new', title: 'Sung Si-kyung Yukgaejang Ramen', ko: '성시경 육개장라면', desc: 'Spicy beef soup ramen piled with beef and bean sprouts. Buy one by Dec 24 and get free instant rice.', price: '₩3,900', product: 'yk', shape: 'cup', tint: '#FBE1DA', ink: '#C2412C' },
+  { store: 'GS25', filter: 'cvs', date: 'Dec 9', tag: 'New', tone: 'new', title: 'Edward Lee BBQ Chicken Steak Box', ko: '에드워드 리 BBQ 치킨 스테이크 도시락', desc: 'Chef Edward Lee’s year-end lunch box. BBQ chicken steak, buttery scrambled eggs, sausage and stir-fried kimchi.', price: '₩5,900', product: 'el', shape: 'box', tint: '#F4ECE1', ink: '#9C7650' },
+  { store: 'CU', filter: 'cvs', date: 'Dec 8', tag: 'Deal', tone: 'deal', title: 'Ice cream deals, all month', ko: '아이스크림 1+1 · 2+1', desc: 'December has been unusually warm, so CU put about 200 ice creams on sale. Most are 1+1 or 2+1.', price: 'All December', product: null, shape: 'icecream', tint: '#E6F1F8', ink: '#4D86AE' },
+  { store: 'Olive Young', filter: 'oy', date: 'Nov 29', tag: 'Awards', tone: 'award', title: 'The 2026 Olive Young Awards are out', ko: '2026 올리브영 어워즈', desc: '158 winners in 38 categories, picked from 190 million purchases. Look for the award tags in your list.', price: 'Deals all December', product: null, shape: 'trophy', tint: '#F6EFD9', ink: '#B58B1B' },
+  { store: 'GS25', filter: 'cvs', date: 'Order by Dec 15', tag: 'Pre-order', tone: 'pre', title: 'Maeil Pure Milk Christmas Cake', ko: '매일 순우유케이크', desc: 'A snowy milk cream cake. Pre-order in the GS app and pick it up between Dec 23 and 25.', price: '₩18,800', product: 'ck', shape: 'cake', tint: '#F5F1EA', ink: '#B39C7D' },
+  { store: 'Olive Young', filter: 'oy', date: 'From Dec 1', tag: 'Spotlight', tone: 'spot', title: '10 rookie K-beauty brands to discover', ko: 'K-슈퍼루키 위드 영', desc: 'Olive Young is giving 10 young indie brands extra shelf space and promotions this month.', price: 'This month', product: null, shape: 'spark', tint: '#F7E8E1', ink: '#D2361F' },
+  { store: 'Daiso', filter: 'daiso', date: 'Visitor favorite', tag: 'Trending', tone: 'trend', title: 'VT PDRN Glow Sheet Mask', ko: 'VT PDRN 광채 시트마스크', desc: 'Visitors buy these by the stack. A ₩1,000 mask with one of the most talked about ingredients in K-beauty.', price: '₩1,000', product: 'vt', shape: 'mask', tint: '#E5ECF8', ink: '#5B76B8' }
+];
+
+const FD = [
+  { id: 'w1', months: [11, 12, 1, 2], en: 'Yellowtail sashimi', ko: '방어회', desc: 'Winter is when yellowtail gets fat and rich. Ask for 대방어, the big ones, for the best cuts.', where: 'Raw fish restaurants, Noryangjin Fish Market, Jeju', shape: 'fish', tint: '#E3EEF6', ink: '#4F7CA3' },
+  { id: 'w2', months: [11, 12, 1, 2], en: 'Oysters', ko: '굴', desc: 'Big, cheap and sweet in the cold months. Eat them raw or in 굴국밥, a warm oyster rice soup.', where: 'Tongyeong, 굴국밥 spots everywhere', shape: 'shell', tint: '#EEF0F2', ink: '#7A8794' },
+  { id: 'w3', months: [11, 12, 1], en: 'Gwamegi', ko: '과메기', desc: 'Half-dried saury from Pohang, wrapped in seaweed with garlic and chili. A true local taste.', where: 'Pohang, Korean pubs in winter', shape: 'fish', tint: '#F1EDE6', ink: '#8C6E52' },
+  { id: 'w4', months: [12, 1, 2, 3], en: 'Cockles', ko: '꼬막', desc: 'Chewy, sweet little clams. The move is 꼬막비빔밥, cockle bibimbap.', where: 'Beolgyo, cockle bibimbap chains', shape: 'shell', tint: '#F4ECE1', ink: '#A27B55' },
+  { id: 'w5', months: [12, 1, 2, 3, 4], en: 'Strawberries', ko: '딸기', desc: 'Korean strawberries peak in winter, and cafés roll out strawberry desserts all season.', where: 'Markets, cafés, hotel dessert buffets', shape: 'berry', tint: '#FBE3E7', ink: '#D0475F' },
+  { id: 'w6', months: [11, 12, 1, 2, 3], en: 'Jeju tangerines', ko: '귤 · 한라봉', desc: 'Tangerines fill every market in winter. Hallabong, the big bumpy one, arrives from January.', where: 'Any fruit stall, Jeju', shape: 'citrus', tint: '#FCEBD7', ink: '#E07B1F' },
+  { id: 'w7', months: [11, 12, 1, 2], en: 'Fish-shaped bread', ko: '붕어빵', desc: 'Warm street snack filled with red bean or custard. Look for carts near subway exits.', where: 'Street carts', shape: 'fish', tint: '#F6EEDD', ink: '#B9853A' },
+  { id: 'w8', months: [11, 12, 1, 2], en: 'Roasted sweet potato', ko: '군고구마', desc: 'Smoky and sweet, sold hot from street drums and convenience store warmers.', where: 'Street stalls, convenience stores', shape: 'potato', tint: '#F3E6EF', ink: '#9A4F7A' },
+  { id: 'w9', months: [11, 12], en: 'Fresh kimchi with bossam', ko: '김장김치 · 보쌈', desc: 'Families make a year of kimchi in late autumn. Eat the fresh batch with tender boiled pork.', where: 'Bossam restaurants', shape: 'bowl', tint: '#FBE1DA', ink: '#C2412C' },
+  { id: 'w10', months: [10, 11, 12, 1], en: 'Persimmons', ko: '홍시 · 곶감', desc: 'Soft ripe 홍시 in autumn, then chewy dried 곶감 through winter. Dried ones make good gifts.', where: 'Markets, department store food halls', shape: 'citrus', tint: '#FCE3D2', ink: '#E0661F' },
+  { id: 'w11', months: [1, 2, 3, 4], en: 'Snow crab', ko: '대게', desc: 'Sweet, long-legged crab from the east coast, at its best from late winter into spring.', where: 'Yeongdeok, Uljin, Noryangjin', shape: 'crab', tint: '#FBE4DF', ink: '#C9472F' },
+  { id: 's1', months: [3, 4], en: 'Webfoot octopus', ko: '주꾸미', desc: 'Spring is when they are plump and full of eggs. Get it spicy stir-fried.', where: '쭈꾸미 restaurants, Seocheon', shape: 'octopus', tint: '#F7E3E7', ink: '#B44F6A' },
+  { id: 's2', months: [3, 4], en: 'Flounder and mugwort soup', ko: '도다리쑥국', desc: 'A light, herby spring soup from the south coast. Tastes like the season.', where: 'Tongyeong, seafood restaurants', shape: 'bowl', tint: '#E8F1E0', ink: '#5F8F3E' },
+  { id: 's3', months: [3, 4], en: 'Spring greens', ko: '봄나물 (냉이 · 달래)', desc: 'Wild greens like shepherd’s purse and wild chives go into doenjang stew and bibimbap.', where: 'Korean set meal restaurants, markets', shape: 'greens', tint: '#EAF2E3', ink: '#5F8A3E' },
+  { id: 's4', months: [4, 5, 6], en: 'Sea squirt', ko: '멍게', desc: 'Briny, a little bitter, then sweet. Try it in 멍게비빔밥.', where: 'Tongyeong, Geoje, seafood markets', shape: 'shell', tint: '#FBE4DF', ink: '#D0573B' },
+  { id: 's5', months: [4, 5, 9, 10, 11], en: 'Blue crab', ko: '꽃게', desc: 'Spring brings females full of roe, perfect for soy-marinated 간장게장. Autumn brings meaty males.', where: '게장 restaurants, Incheon, Taean', shape: 'crab', tint: '#E5ECF8', ink: '#4E6FB0' },
+  { id: 'u1', months: [5, 6, 7], en: 'Korean melon', ko: '참외', desc: 'Yellow, crisp and lightly sweet. Hard to find like this outside Korea.', where: 'Fruit stalls, convenience stores', shape: 'citrus', tint: '#FBF1D3', ink: '#D9A514' },
+  { id: 'u2', months: [6, 7, 8], en: 'Cold noodles', ko: '냉면 · 콩국수', desc: 'Icy buckwheat naengmyeon or creamy soy milk kongguksu. Both make the most sense in summer.', where: 'Noodle restaurants', shape: 'bowl', tint: '#E2F1F4', ink: '#3F8FA0' },
+  { id: 'u3', months: [6, 7, 8], en: 'Bingsu', ko: '빙수', desc: 'Shaved milk ice piled with fruit or red bean. Hotels compete with fancy versions every summer.', where: 'Cafés, hotel lounges', shape: 'bowl', tint: '#F1EEF7', ink: '#8072A8' },
+  { id: 'u4', months: [6, 7, 8], en: 'Watermelon', ko: '수박', desc: 'Huge, sweet and on every corner in summer.', where: 'Markets, fruit stalls', shape: 'melon', tint: '#E3F1E5', ink: '#2E8B57' },
+  { id: 'u5', months: [6, 7, 8], en: 'Grilled eel', ko: '장어구이', desc: 'A classic summer stamina food, grilled right at your table.', where: 'Eel restaurants', shape: 'fish', tint: '#E9EEE3', ink: '#5A6E46' },
+  { id: 'u6', months: [7, 8], en: 'Ginseng chicken soup', ko: '삼계탕', desc: 'Koreans fight the heat with hot soup on 복날, the hottest days of summer.', where: 'Samgyetang restaurants', shape: 'bowl', tint: '#F6EEDD', ink: '#B48A3C' },
+  { id: 'u7', months: [7, 8], en: 'Peaches', ko: '복숭아', desc: 'Juicy white peaches and crisp ones too, best in late summer.', where: 'Fruit stalls, markets', shape: 'citrus', tint: '#FDE6E3', ink: '#E0727A' },
+  { id: 'a1', months: [9, 10], en: 'Gizzard shad', ko: '전어', desc: 'Grilled in autumn it smells so good, the saying goes, that it brings a runaway daughter-in-law back home.', where: 'Seafood restaurants, markets', shape: 'fish', tint: '#ECEFF2', ink: '#5E7385' },
+  { id: 'a2', months: [9, 10], en: 'Hairtail', ko: '갈치', desc: 'Silver hairtail from Jeju, grilled or braised spicy.', where: 'Jeju, Namdaemun hairtail alley', shape: 'fish', tint: '#EEF0F4', ink: '#6F7C93' },
+  { id: 'a3', months: [9, 10, 11], en: 'King prawns', ko: '대하', desc: 'Grilled on a bed of hot salt. Autumn is prime prawn season on the west coast.', where: 'Anmyeondo, seafood markets', shape: 'shrimp', tint: '#FBE4DF', ink: '#D4593A' },
+  { id: 'a4', months: [9, 10], en: 'Pine mushrooms', ko: '송이버섯', desc: 'Rare and fragrant, picked wild in early autumn. Pricey but special.', where: 'Yangyang, Bonghwa, fine Korean restaurants', shape: 'mushroom', tint: '#F4ECE1', ink: '#8C6A48' },
+  { id: 'a5', months: [10, 11], en: 'Apples and pears', ko: '사과 · 배', desc: 'Fresh harvest apples and giant Korean pears. Pears come in gift boxes for a reason.', where: 'Markets, department store food halls', shape: 'citrus', tint: '#FBE3E1', ink: '#C83A35' }
+];
+
+const M = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const LM = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const ROUTES = ['home', 'quiz', 'list', 'shop', 'new', 'eat'];
+const META = {
+  oy: { name: 'Olive Young', tab: 'Olive Young', note: 'Bring your passport. Tourist-area stores refund tax right at the counter.', tip: 'Show your passport when you pay. Tourist-area stores refund tax right at the counter.' },
+  cvs: { name: 'Convenience stores', tab: 'Convenience', note: 'CU, GS25 and 7-Eleven. Some picks are one chain only.', tip: 'A 1+1 or 2+1 sticker means buy one get one, or buy two get one free.' },
+  daiso: { name: 'Daiso', tab: 'Daiso', note: 'Everything here is ₩5,000 or less.', tip: 'Everything here is ₩5,000 or less, so grab extras for gifts.' }
+};
+
+const esc = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const ymd = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+const dayOff = n => { const d = new Date(); d.setDate(d.getDate() + n); return ymd(d); };
+const parse = v => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v || ''); return m ? new Date(+m[1], +m[2] - 1, +m[3]) : null; };
+const won = n => '₩' + Math.round(n).toLocaleString('en-US');
+const priceLabel = p => (p.exact ? '' : '≈ ') + won(p.price) + (p.unit ? ' ' + p.unit : '');
+const shade = (hex, f) => { const n = parseInt(hex.slice(1), 16); const r = Math.round(((n >> 16) & 255) * f), g = Math.round(((n >> 8) & 255) * f), b = Math.round((n & 255) * f); return '#' + ((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1); };
+const ico = {
+  check: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+  arrow: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+  back: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>',
+  chev: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>',
+  x: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+  cal: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>',
+  tag: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:2px"><path d="M3 12V4h8l10 10-7 7z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>',
+  chat: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H10l-4 4v-4H4z"/></svg>',
+  pin: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:3px"><path d="M12 21s-6-5.5-6-11a6 6 0 0 1 12 0c0 5.5-6 11-6 11z"/><circle cx="12" cy="10" r="2"/></svg>',
+  plus: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>',
+  bag: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V7a3 3 0 0 1 6 0v1"/></svg>'
+};
+const tile = (o, size) => {
+  const box = 'width:' + size + 'px;height:' + size + 'px;background:' + o.tint;
+  if (o.photo) return '<span class="tile" style="' + box + '"><img src="' + esc(o.photo) + '" alt="' + esc(o.en || o.title) + '"></span>';
+  const sh = S[o.shape] || ['', '', ''];
+  const s = Math.round(size * 0.74);
+  return '<span class="tile" aria-hidden="true" style="' + box + '"><svg width="' + s + '" height="' + s + '" viewBox="0 0 64 64"><path d="' + sh[0] + '" fill="' + o.ink + '"/><path d="' + sh[1] + '" fill="' + shade(o.ink, 0.7) + '"/><path d="' + sh[2] + '" fill="#fff" fill-opacity=".82"/></svg></span>';
+};
+
+const defaults = () => ({ step: 1, arrive: dayOff(0), depart: dayOff(6), who: 'both', interests: { skincare: true, makeup: true, snacks: true, daiso: true }, skin: 'dry', concerns: { dryness: true, dullness: true }, budget: '200', hasList: false, manualOnly: false, removed: {}, added: {}, checked: {}, storeTab: 'oy', feedFilter: 'all', seasonMonth: null, sheet: null });
+let st = defaults();
+try { const saved = JSON.parse(localStorage.getItem('damda.v1') || 'null'); if (saved && typeof saved === 'object') st = Object.assign(st, saved, { step: 1, sheet: null }); } catch (e) {}
+const save = () => { try { const keep = Object.assign({}, st); delete keep.sheet; localStorage.setItem('damda.v1', JSON.stringify(keep)); } catch (e) {} };
+
+function score(p, s) {
+  let sc = 1;
+  (p.concerns || []).forEach(c => { if (s.concerns[c]) sc += 3; });
+  const skins = p.skins || ['all'];
+  if (skins.indexOf('all') >= 0) sc += 1; else if (skins.indexOf(s.skin) >= 0) sc += 2;
+  if (p.gift && s.who !== 'me') sc += 2;
+  if (!p.gift && s.who === 'gifts') sc -= 1;
+  if (p.award) sc += 1;
+  if (p.isNew) sc += 3;
+  if (p.classic) sc += 3;
+  return sc;
+}
+
+function buildList(s) {
+  let picks = [];
+  if (!s.manualOnly) {
+    const scored = P.filter(p => !p.feedOnly && s.interests[p.cat]).map((p, i) => Object.assign({}, p, { sc: score(p, s), ix: i }));
+    scored.sort((a, b) => (b.sc - a.sc) || ((b.isNew ? 1 : 0) - (a.isNew ? 1 : 0)) || (a.ix - b.ix));
+    const caps = { oy: (s.interests.skincare && s.interests.makeup) ? 5 : 4, cvs: 3, daiso: 2 };
+    if (s.budget === 'none') caps.oy += 1;
+    ['oy', 'cvs', 'daiso'].forEach(store => {
+      const used = {}, chosen = [];
+      scored.filter(p => p.store === store).forEach(p => {
+        if (chosen.length >= caps[store] || used[p.slot]) return;
+        used[p.slot] = true; chosen.push(p);
+      });
+      if (store === 'oy' && s.interests.makeup && chosen.length && !chosen.some(p => p.cat === 'makeup')) {
+        const mk = scored.filter(p => p.store === 'oy' && p.cat === 'makeup' && !used[p.slot])[0];
+        if (mk) chosen[chosen.length - 1] = mk;
+      }
+      picks = picks.concat(chosen);
+    });
+    const cap = { '50': 50000, '100': 100000, '200': 200000, 'none': Infinity }[s.budget] || Infinity;
+    let total = picks.reduce((t, p) => t + p.price, 0);
+    while (total > cap) {
+      const counts = {};
+      picks.forEach(p => { counts[p.store] = (counts[p.store] || 0) + 1; });
+      const removable = picks.filter(p => counts[p.store] > 1);
+      if (!removable.length) break;
+      removable.sort((a, b) => (a.sc / a.price) - (b.sc / b.price));
+      picks.splice(picks.indexOf(removable[0]), 1);
+      total -= removable[0].price;
+    }
+  }
+  const out = picks.filter(p => !s.removed[p.id]);
+  Object.keys(s.added || {}).forEach(id => {
+    if (!s.added[id] || s.removed[id] || out.some(p => p.id === id)) return;
+    const p = P.filter(x => x.id === id)[0];
+    if (p) out.push(Object.assign({}, p, { sc: 0, addedByUser: true }));
+  });
+  const order = { oy: 0, cvs: 1, daiso: 2 };
+  return out.map((p, i) => ({ p, i })).sort((a, b) => (order[a.p.store] - order[b.p.store]) || (a.i - b.i)).map(x => x.p);
+}
+
+function sale(s) {
+  let a = parse(s.arrive), b = parse(s.depart);
+  if (!a || !b) return null;
+  if (b < a) { const t = a; a = b; b = t; }
+  const fmt = d => M[d.getMonth()] + ' ' + d.getDate();
+  const range = (x, y) => x.getTime() === y.getTime() ? fmt(x) : (x.getMonth() === y.getMonth() && x.getFullYear() === y.getFullYear() ? fmt(x) + '–' + y.getDate() : fmt(x) + ' – ' + fmt(y));
+  const days = [];
+  const d = new Date(a.getTime());
+  while (d <= b && days.length < 120) { days.push(new Date(d.getTime())); d.setDate(d.getDate() + 1); }
+  const oyAll = days.filter(x => x.getDate() >= 25 && x.getDate() <= 27);
+  let oyLabel = '';
+  if (oyAll.length) { const blk = oyAll.filter(x => x.getMonth() === oyAll[0].getMonth() && x.getFullYear() === oyAll[0].getFullYear()); oyLabel = range(blk[0], blk[blk.length - 1]); }
+  const SALE = [2, 5, 8, 11];
+  let big = '';
+  days.some(x => {
+    const m = x.getMonth(), dd = x.getDate();
+    if (SALE.indexOf(m) >= 0 && dd <= 7) { big = LM[m]; return true; }
+    if (SALE.indexOf((m + 1) % 12) >= 0 && dd >= 28) { big = LM[(m + 1) % 12]; return true; }
+    return false;
+  });
+  const nx = new Date(b.getFullYear(), b.getMonth(), 25);
+  if (b.getDate() >= 25) nx.setMonth(nx.getMonth() + 1);
+  let nextBig = '';
+  for (let k = 0; k < 15 && !nextBig; k++) { const c = new Date(b.getFullYear(), b.getMonth() + k, 7); if (SALE.indexOf(c.getMonth()) >= 0 && c > b) nextBig = 'early ' + M[c.getMonth()] + ' ' + c.getFullYear(); }
+  const months = [];
+  const mm = new Date(a.getFullYear(), a.getMonth(), 1);
+  while (mm <= b && months.length < 12) { if (months.indexOf(mm.getMonth()) < 0) months.push(mm.getMonth()); mm.setMonth(mm.getMonth() + 1); }
+  return { label: range(a, b), oy: oyAll.length > 0, oyLabel, big, nextOy: M[nx.getMonth()] + ' 25–27', nextBig, months };
+}
+
+function monthRange(ms) {
+  if (ms.length >= 12) return 'all year';
+  const set = {};
+  ms.forEach(m => { set[m] = true; });
+  const prev = m => m === 1 ? 12 : m - 1, next = m => m === 12 ? 1 : m + 1;
+  const parts = [];
+  for (let m = 1; m <= 12; m++) {
+    if (!set[m] || set[prev(m)]) continue;
+    let e = m;
+    while (set[next(e)] && next(e) !== m) e = next(e);
+    parts.push(e === m ? M[m - 1] : M[m - 1] + '–' + M[e - 1]);
+  }
+  return parts.join(', ');
+}
+
+function saleNote(sl) {
+  if (!sl) return { cls: 'plain', text: 'Add your arrival and leaving dates to check for sales.' };
+  if (sl.big) return { cls: 'good', text: 'The big Olive Young Sale usually runs the first week of ' + sl.big + '. It may fall on your trip, so save your Olive Young shopping for it.' };
+  if (sl.oy) return { cls: 'good', text: 'Olive Young Day lands on ' + sl.oyLabel + " while you're here. Do your Olive Young run then for extra deals." };
+  return { cls: 'plain', text: 'No Olive Young sale on your dates. The next one is Olive Young Day, ' + sl.nextOy + '.' };
+}
+
+function tagsFor(p) {
+  const t = [];
+  if (p.addedByUser) t.push(['Added by you', 't-added']);
+  if (p.isNew) t.push(['New', 't-new']);
+  if (p.award) t.push(['2026 Award', 't-award']);
+  if (p.only) t.push([p.only, 't-only']);
+  if (p.gift) t.push(['Good gift', 't-gift']);
+  return t.slice(0, 2).map(x => '<span class="tag ' + x[1] + '">' + esc(x[0]) + '</span>').join('');
+}
+
+const pressed = on => ' aria-pressed="' + (on ? 'true' : 'false') + '"';
+const noteBox = n => '<div class="note ' + n.cls + '">' + ico.tag + '<p>' + esc(n.text) + '</p></div>';
+const feedCard = f => '<div class="card" style="width:220px;padding:14px;display:flex;flex-direction:column;gap:10px"><div class="row" style="gap:10px">' + tile(f, 44) + '<div class="col" style="gap:3px"><span class="small" style="font-weight:800">' + esc(f.store) + '</span><span><span class="tag t-' + f.tone + '">' + esc(f.tag) + '</span></span></div></div><span style="font-size:15px;font-weight:700;line-height:1.35">' + esc(f.title) + '</span></div>';
+const foodMini = f => '<button type="button" class="card" data-act="food" data-arg="' + f.id + '" style="width:136px;padding:12px;display:flex;flex-direction:column;align-items:flex-start;gap:8px;text-align:left">' + tile(f, 44) + '<span style="font-size:15px;font-weight:700;line-height:1.3">' + esc(f.en) + '</span><span class="ko tiny">' + esc(f.ko) + '</span></button>';
+
+const V = {};
+
+V.home = () => {
+  const sl = sale(st), list = st.hasList ? buildList(st) : [];
+  const sum = list.reduce((t, p) => t + p.price, 0);
+  const on = x => x ? 'class="tag t-deal">' : 'class="tag t-plain">';
+  const tripFoods = sl ? FD.filter(f => sl.months.some(m => f.months.indexOf(m + 1) >= 0)).slice(0, 8) : [];
+  return '<div class="row between"><div class="brand"><span class="seal" aria-hidden="true">담</span>damda</div><button type="button" class="pill" data-act="dates">' + ico.cal + esc(sl ? sl.label : 'Add dates') + '</button></div>'
+    + '<section class="hero"><small>Shopping in Korea, sorted</small><h1>What should I buy in Korea?</h1><p>Answer 4 quick questions. Get about 10 picks, sorted store by store.</p><button type="button" class="btn acc" data-act="quiz" style="margin-top:6px">' + (st.hasList ? 'Redo my list' : 'Build my list') + ico.arrow + '</button></section>'
+    + (st.hasList ? '<button type="button" class="card row" data-act="go" data-arg="list" style="text-align:left;width:100%"><span class="col" style="flex:1;gap:2px"><span class="small mute" style="font-weight:700">Your list is ready</span><span style="font-size:18px;font-weight:800">' + list.length + ' picks · ≈ ' + won(sum) + '</span></span>' + ico.chev + '</button>' : '')
+    + '<section class="card col" style="gap:12px"><div class="row between" style="align-items:baseline"><h2 class="sec">Sale radar</h2><span class="tiny">for ' + esc(sl ? sl.label : 'your trip') + '</span></div>'
+    + '<div class="row"><div class="col" style="flex:1;gap:2px"><b style="font-size:15px">Olive Young Day</b><span class="tiny">25th to 27th of every month</span></div><span ' + on(sl && sl.oy) + (sl && sl.oy ? 'On your trip' : 'Not this trip') + '</span></div>'
+    + '<div class="row"><div class="col" style="flex:1;gap:2px"><b style="font-size:15px">Olive Young Sale</b><span class="tiny">' + esc(sl && sl.big ? 'Usually the first week of ' + sl.big : '4 big sales a year · next in ' + (sl ? sl.nextBig : 'early March')) + '</span></div><span ' + on(sl && sl.big) + (sl && sl.big ? 'Maybe on your trip' : 'Not this trip') + '</span></div></section>'
+    + '<section class="col" style="gap:8px"><div class="row between"><h2 class="sec">New &amp; now</h2><button type="button" class="link" data-act="go" data-arg="new">See all</button></div><div class="strip">' + F.slice(0, 4).map(feedCard).join('') + '</div></section>'
+    + (tripFoods.length ? '<section class="col" style="gap:8px"><div class="row between"><h2 class="sec">In season on your trip</h2><button type="button" class="link" data-act="go" data-arg="eat">See all</button></div><div class="strip">' + tripFoods.map(foodMini).join('') + '</div></section>' : '')
+    + '<p class="tiny">New launches checked Dec 13, 2026. Prices marked ≈ are rough guides.</p>';
+};
+
+V.quiz = () => {
+  const s = st, sl = sale(s);
+  const chip = (on, act, arg, label) => '<button type="button" class="chip" data-act="' + act + '" data-arg="' + arg + '"' + pressed(on) + '>' + (on ? ico.check.replace(/20/g, '14') : '') + esc(label) + '</button>';
+  const opt = (on, act, arg, label, hint) => '<button type="button" class="opt" data-act="' + act + '" data-arg="' + arg + '"' + pressed(on) + '><span class="col" style="gap:2px"><b style="font-size:16px">' + esc(label) + '</b>' + (hint ? '<span class="small mute">' + esc(hint) + '</span>' : '') + '</span>' + (on ? ico.check : '') + '</button>';
+  let body = '';
+  if (s.step === 1) {
+    body = '<div class="col" style="gap:8px"><h1 class="page">When are you in Korea?</h1><p class="lead">We match your dates with Olive Young’s sale calendar and what’s in season.</p></div>'
+      + '<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px"><label class="col small" style="gap:6px;font-weight:700">Arrive<input type="date" id="arrive" value="' + esc(s.arrive) + '"></label><label class="col small" style="gap:6px;font-weight:700">Leave<input type="date" id="depart" value="' + esc(s.depart) + '"></label></div>'
+      + '<div id="qnote">' + noteBox(saleNote(sl)) + '</div>';
+  } else if (s.step === 2) {
+    body = '<h1 class="page">Who’s this list for?</h1><div class="col" style="gap:10px">'
+      + [['me', 'Just me', 'Things I will actually use'], ['gifts', 'Mostly gifts', 'Small, packable, easy to love'], ['both', 'Both', 'A bit of each']].map(x => opt(s.who === x[0], 'who', x[0], x[1], x[2])).join('')
+      + '</div><div class="col" style="gap:10px"><h2 class="sec">What are you into?</h2><div class="chips">'
+      + [['skincare', 'Skincare'], ['makeup', 'Makeup'], ['snacks', 'Snacks & food'], ['daiso', 'Daiso finds']].map(x => chip(!!s.interests[x[0]], 'interest', x[0], x[1])).join('') + '</div></div>';
+  } else if (s.step === 3) {
+    body = '<div class="col" style="gap:8px"><h1 class="page">Your skin, roughly?</h1><p class="lead">No wrong answers. It just helps us skip what won’t suit you.</p></div><div class="chips">'
+      + [['dry', 'Dry'], ['oily', 'Oily'], ['combo', 'Combination'], ['sensitive', 'Sensitive'], ['unsure', 'Not sure']].map(x => chip(s.skin === x[0], 'skin', x[0], x[1])).join('')
+      + '</div><div class="col" style="gap:10px"><h2 class="sec">Anything you want to fix?</h2><div class="chips">'
+      + [['dryness', 'Dryness'], ['breakouts', 'Breakouts'], ['redness', 'Redness'], ['pores', 'Pores'], ['dullness', 'Dullness'], ['sun', 'Sun protection']].map(x => chip(!!s.concerns[x[0]], 'concern', x[0], x[1])).join('') + '</div></div>';
+  } else {
+    body = '<h1 class="page">Budget for the whole list?</h1><div class="col" style="gap:10px">'
+      + [['50', 'Under ₩50,000'], ['100', '₩50,000 to ₩100,000'], ['200', '₩100,000 to ₩200,000'], ['none', 'No limit']].map(x => opt(s.budget === x[0], 'budget', x[0], x[1])).join('')
+      + '</div><p class="lead">For reference, over a third of visitors spend ₩100,000 or more in a single Olive Young checkout.</p>';
+  }
+  const blocked = s.step === 2 && !Object.keys(s.interests).some(k => s.interests[k]);
+  return '<div class="row"><button type="button" class="pill" data-act="qback" aria-label="Back" style="width:44px;padding:0;justify-content:center;border-radius:12px">' + ico.back + '</button><div class="bar" style="flex:1;height:6px"><i style="width:' + (s.step * 25) + '%"></i></div><span class="small mute" style="font-weight:700">' + s.step + ' of 4</span></div>'
+    + body
+    + '<button type="button" class="btn inv" data-act="qnext"' + (blocked ? ' disabled style="opacity:.4"' : '') + '>' + (s.step < 4 ? 'Next' : 'Show my list') + '</button>'
+    + (blocked ? '<p class="tiny">Pick at least one thing you’re into.</p>' : '');
+};
+
+V.list = () => {
+  if (!st.hasList) return '<div class="col" style="align-items:center;text-align:center;gap:14px;padding:80px 20px"><span class="tile" style="width:72px;height:72px;border-radius:20px;background:var(--soft);color:var(--mute)" aria-hidden="true">' + ico.bag.replace(/18/g, '32') + '</span><h1 class="page" style="font-size:24px">No list yet</h1><p class="lead">Answer 4 quick questions and we’ll pick about 10 things worth buying.</p><button type="button" class="btn acc" data-act="quiz">Build my list</button></div>';
+  const list = buildList(st), sl = sale(st);
+  const sum = list.reduce((t, p) => t + p.price, 0);
+  const approx = list.some(p => !p.exact);
+  const budget = { '50': 'Under ₩50k', '100': 'Up to ₩100k', '200': 'Up to ₩200k', 'none': 'No budget limit' }[st.budget];
+  const groups = ['oy', 'cvs', 'daiso'].map(k => [k, list.filter(p => p.store === k)]).filter(g => g[1].length);
+  return '<div class="row between" style="align-items:flex-end"><div class="col" style="gap:4px"><span class="eyebrow">' + esc((sl ? sl.label : 'Your trip') + ' · ' + budget) + '</span><h1 class="page">Your Korea list</h1></div><button type="button" class="btn ghost" data-act="quiz">Redo</button></div>'
+    + '<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px"><div class="card col" style="padding:12px 14px;gap:2px"><span class="small mute" style="font-weight:700">Picks</span><b style="font-size:22px">' + list.length + '</b></div><div class="card col" style="padding:12px 14px;gap:2px"><span class="small mute" style="font-weight:700">Estimated total</span><b style="font-size:22px">' + (approx ? '≈ ' : '') + won(sum) + '</b></div></div>'
+    + noteBox(saleNote(sl))
+    + groups.map(g => '<section class="col" style="gap:10px"><div class="col" style="gap:2px"><div class="row between" style="align-items:baseline"><h2 class="sec">' + META[g[0]].name + '</h2><span class="small mute" style="font-weight:600">' + g[1].length + (g[1].length === 1 ? ' pick' : ' picks') + '</span></div><span class="tiny">' + esc(META[g[0]].note) + '</span></div>'
+      + g[1].map(p => '<article class="card item">' + tile(p, 56) + '<div class="col" style="flex:1;gap:3px"><h3 style="font-size:16px;font-weight:700;line-height:1.3;padding-right:30px">' + esc(p.en) + '</h3><span class="ko small mute" lang="ko">' + esc(p.ko) + '</span><p class="small" style="color:var(--ink2);margin-top:3px">' + esc(p.why) + '</p><div class="row" style="flex-wrap:wrap;gap:6px;margin-top:5px"><b style="font-size:15px">' + esc(priceLabel(p)) + '</b>' + tagsFor(p) + '</div></div><button type="button" class="x" data-act="remove" data-arg="' + p.id + '" aria-label="Remove ' + esc(p.en) + '">' + ico.x + '</button></article>').join('')
+      + '</section>').join('')
+    + (list.length ? '<div class="sticky"><button type="button" class="btn inv" data-act="shop" style="width:100%;box-shadow:0 8px 24px rgb(0 0 0/.2)">' + ico.bag + 'Start shopping mode</button></div>' : '<p class="lead">Your list is empty. Redo the questions or add items from New &amp; now.</p>')
+    + '<p class="tiny">≈ means a rough price. Shelf prices and deals change.</p>';
+};
+
+V.shop = () => {
+  const list = buildList(st);
+  const keys = ['oy', 'cvs', 'daiso'].filter(k => list.some(p => p.store === k));
+  const tab = keys.indexOf(st.storeTab) >= 0 ? st.storeTab : (keys[0] || 'oy');
+  const bought = list.filter(p => st.checked[p.id]);
+  const spent = bought.reduce((t, p) => t + p.price, 0), sum = list.reduce((t, p) => t + p.price, 0);
+  const pct = list.length ? Math.round(bought.length / list.length * 100) : 0;
+  return '<div class="row between"><button type="button" class="pill" data-act="go" data-arg="list" aria-label="Back to my list" style="width:44px;padding:0;justify-content:center;border-radius:12px">' + ico.back + '</button><b style="font-size:17px">Shopping mode</b><span style="width:44px" aria-hidden="true"></span></div>'
+    + '<div class="col" style="gap:8px"><div class="row between small" style="font-weight:700"><span>' + bought.length + ' of ' + list.length + ' bought</span><span class="mute">' + won(spent) + ' of ≈ ' + won(sum) + '</span></div><div class="bar" role="progressbar" aria-valuenow="' + pct + '" aria-valuemin="0" aria-valuemax="100" aria-label="Bought"><i style="width:' + pct + '%;background:#1F5C4A"></i></div></div>'
+    + '<div class="seg">' + keys.map(k => '<button type="button" data-act="tab" data-arg="' + k + '"' + pressed(k === tab) + '>' + META[k].tab + '</button>').join('') + '</div>'
+    + '<div class="small" style="border:1px dashed var(--line2);border-radius:14px;padding:12px 14px;color:var(--ink2)"><b style="color:var(--ink)">Tip</b> · ' + esc(META[tab].tip) + '</div>'
+    + list.filter(p => p.store === tab).map(p => { const c = !!st.checked[p.id]; return '<div class="card row' + (c ? ' done' : '') + '" style="padding:12px 12px 12px 14px"><span class="dim">' + tile(p, 56) + '</span><div class="col" style="flex:1;gap:2px"><span class="ko big dim" lang="ko" style="font-size:18px;font-weight:700;line-height:1.3">' + esc(p.ko) + '</span><span class="small mute dim">' + esc(p.en) + '</span><div class="row between" style="gap:8px"><b class="dim" style="font-size:15px">' + esc(priceLabel(p)) + '</b><button type="button" class="link row" style="gap:5px" data-act="staff" data-arg="' + p.id + '">' + ico.chat + 'Show staff</button></div></div><button type="button" class="check" data-act="check" data-arg="' + p.id + '"' + pressed(c) + ' aria-label="Bought ' + esc(p.en) + '">' + ico.check + '</button></div>'; }).join('');
+};
+
+V.new = () => {
+  const list = st.hasList ? buildList(st) : [];
+  const has = id => list.some(p => p.id === id);
+  return '<div class="col" style="gap:4px"><span class="eyebrow">Checked Dec 13, 2026</span><h1 class="page">New &amp; now</h1><p class="lead">Fresh launches and deals in Korean stores, checked every week.</p></div>'
+    + '<div class="strip" style="gap:8px">' + [['all', 'All'], ['cvs', 'Convenience'], ['oy', 'Olive Young'], ['daiso', 'Daiso']].map(x => '<button type="button" class="chip" style="min-height:40px" data-act="filter" data-arg="' + x[0] + '"' + pressed(st.feedFilter === x[0]) + '>' + x[1] + '</button>').join('') + '</div>'
+    + F.filter(f => st.feedFilter === 'all' || f.filter === st.feedFilter).map(f => {
+      const inl = f.product && has(f.product);
+      const btn = f.product ? (inl ? '<button type="button" class="btn ghost" data-act="go" data-arg="list" style="color:var(--good-ink);background:var(--good);border-color:transparent">' + ico.check.replace(/20/g, '16') + 'In your list</button>' : '<button type="button" class="btn acc" style="min-height:44px;font-size:14px;border-radius:12px;padding:0 16px" data-act="add" data-arg="' + f.product + '">' + ico.plus + 'Add to list</button>') : '';
+      return '<article class="card col" style="gap:10px"><div class="row" style="align-items:flex-start">' + tile(f, 56) + '<div class="col" style="flex:1;gap:3px"><div class="row" style="gap:8px;flex-wrap:wrap"><span class="small" style="font-weight:800">' + esc(f.store) + '</span><span class="tiny">' + esc(f.date) + '</span><span class="tag t-' + f.tone + '">' + esc(f.tag) + '</span></div><h3 style="font-size:17px;font-weight:800;line-height:1.3">' + esc(f.title) + '</h3><span class="ko small mute" lang="ko">' + esc(f.ko) + '</span></div></div><p style="font-size:15px;color:var(--ink2)">' + esc(f.desc) + '</p><div class="row between" style="min-height:44px"><b>' + esc(f.price) + '</b>' + btn + '</div></article>';
+    }).join('');
+};
+
+V.eat = () => {
+  const sl = sale(st);
+  const tm = sl ? sl.months : [];
+  const sel = st.seasonMonth == null ? (tm.length ? tm[0] : new Date().getMonth()) : st.seasonMonth;
+  const start = tm.length ? tm[0] : sel;
+  const chips = [];
+  for (let i = 0; i < 12; i++) { const m = (start + i) % 12; chips.push('<button type="button" class="chip" style="min-height:40px" data-act="month" data-arg="' + m + '"' + pressed(m === sel) + '>' + (tm.indexOf(m) >= 0 ? '<span aria-label="your trip" style="width:7px;height:7px;border-radius:4px;background:currentColor;opacity:.8"></span>' : '') + M[m] + '</button>'); }
+  const foods = FD.filter(f => f.months.indexOf(sel + 1) >= 0);
+  return '<div class="col" style="gap:4px"><span class="eyebrow">Eat like a local</span><h1 class="page">In season</h1><p class="lead">Korea eats by the season. Here’s what’s at its best each month, and what to order.</p></div>'
+    + '<div class="strip" style="gap:8px">' + chips.join('') + '</div>'
+    + '<div class="row between" style="align-items:baseline"><h2 class="sec">In season in ' + LM[sel] + '</h2><span class="tiny">' + (tm.indexOf(sel) >= 0 ? 'During your trip' : 'Dot marks your trip') + '</span></div>'
+    + foods.map(f => '<article class="card col" style="gap:10px"><div class="row" style="align-items:flex-start">' + tile(f, 56) + '<div class="col" style="flex:1;gap:3px"><h3 style="font-size:17px;font-weight:800;line-height:1.3">' + esc(f.en) + '</h3><span class="ko" lang="ko" style="font-size:15px;font-weight:600;color:var(--ink2)">' + esc(f.ko) + '</span><span><span class="tag t-deal">Best ' + esc(monthRange(f.months)) + '</span></span></div></div><p style="font-size:15px;color:var(--ink2)">' + esc(f.desc) + '</p><div class="row between"><span class="row small mute" style="align-items:flex-start;gap:6px;flex:1">' + ico.pin + esc(f.where) + '</span><button type="button" class="btn ghost" style="color:var(--acc-ink);flex:none" data-act="food" data-arg="' + f.id + '">' + ico.chat + 'Show staff</button></div>' + (f.credit ? '<span class="tiny">Photo: ' + esc(f.credit) + '</span>' : '') + '</article>').join('');
+};
+
+function sheetHtml() {
+  if (!st.sheet) return '';
+  const isFood = st.sheet.type === 'food';
+  const o = isFood ? FD.filter(f => f.id === st.sheet.id)[0] : P.filter(p => p.id === st.sheet.id)[0];
+  if (!o) return '';
+  const lines = isFood ? [['이거 주세요', 'This one, please.'], ['근처에 이거 파는 곳 있나요?', 'Is there a place nearby that serves this?']] : [['이 제품 어디에 있나요?', 'Where can I find this?'], ['재고 있나요?', 'Do you have this in stock?']];
+  return '<span aria-hidden="true" style="width:40px;height:4px;border-radius:2px;background:var(--line2)"></span><span class="small mute" style="font-weight:800">Show this to staff</span>'
+    + tile(o, 104).replace('border-radius:14px', '')
+    + '<span class="ko" lang="ko" style="font-size:30px;font-weight:700;line-height:1.3">' + esc(o.ko) + '</span>'
+    + '<span class="small mute" style="margin-top:-6px">' + esc(o.en) + ' · ' + esc(isFood ? 'best ' + monthRange(o.months) : priceLabel(o)) + '</span>'
+    + '<div class="say">' + lines.map(l => '<div><b class="ko" lang="ko">' + l[0] + '</b><span class="small mute">' + l[1] + '</span></div>').join('<hr>') + '</div>'
+    + (o.credit ? '<span class="tiny">Photo: ' + esc(o.credit) + '</span>' : '')
+    + '<button type="button" class="btn inv" data-act="close" id="sheetClose" style="width:100%">Done</button>';
+}
+
+let route = 'home', lastFocus = null;
+const view = document.getElementById('view'), sheet = document.getElementById('sheet'), box = document.getElementById('sheetBox'), badge = document.getElementById('badge');
+
+function render(keepScroll) {
+  const y = window.scrollY;
+  document.body.dataset.route = route;
+  view.innerHTML = V[route]();
+  document.querySelectorAll('#tabs button').forEach(b => { if (b.dataset.arg === route) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
+  const n = st.hasList ? buildList(st).length : 0;
+  badge.hidden = !n; badge.textContent = n;
+  const html = sheetHtml();
+  box.innerHTML = html;
+  sheet.classList.toggle('open', !!html);
+  if (html) { const c = document.getElementById('sheetClose'); if (c && document.activeElement !== c) c.focus(); }
+  if (keepScroll) window.scrollTo(0, y);
+  save();
+}
+
+function go(r) {
+  r = ROUTES.indexOf(r) >= 0 ? r : 'home';
+  st.sheet = null;
+  if (location.hash.slice(1) === r) { route = r; render(); window.scrollTo(0, 0); }
+  else location.hash = r;
+}
+
+const acts = {
+  go: a => go(a),
+  quiz: () => { st.step = 1; go('quiz'); },
+  dates: () => { st.step = 1; go('quiz'); },
+  qnext: () => {
+    if (st.step === 2 && !Object.keys(st.interests).some(k => st.interests[k])) return;
+    if (st.step < 4) { st.step++; render(); window.scrollTo(0, 0); return; }
+    Object.assign(st, { hasList: true, manualOnly: false, removed: {}, checked: {}, storeTab: 'oy' });
+    go('list');
+  },
+  qback: () => { if (st.step > 1) { st.step--; render(); } else go('home'); },
+  who: a => { st.who = a; render(true); },
+  interest: a => { st.interests = Object.assign({}, st.interests, { [a]: !st.interests[a] }); render(true); },
+  skin: a => { st.skin = a; render(true); },
+  concern: a => { st.concerns = Object.assign({}, st.concerns, { [a]: !st.concerns[a] }); render(true); },
+  budget: a => { st.budget = a; render(true); },
+  remove: a => { st.removed = Object.assign({}, st.removed, { [a]: true }); st.added = Object.assign({}, st.added, { [a]: false }); delete st.checked[a]; render(true); },
+  add: a => { st.added = Object.assign({}, st.added, { [a]: true }); st.removed = Object.assign({}, st.removed, { [a]: false }); if (!st.hasList) { st.hasList = true; st.manualOnly = true; } render(true); },
+  shop: () => { const l = buildList(st); st.storeTab = (l[0] && l[0].store) || 'oy'; go('shop'); },
+  tab: a => { st.storeTab = a; render(true); },
+  check: a => { st.checked = Object.assign({}, st.checked, { [a]: !st.checked[a] }); render(true); },
+  staff: a => { lastFocus = document.activeElement; st.sheet = { type: 'product', id: a }; render(true); },
+  food: a => { lastFocus = document.activeElement; st.sheet = { type: 'food', id: a }; render(true); },
+  close: () => { st.sheet = null; render(true); if (lastFocus && document.body.contains(lastFocus)) lastFocus.focus(); },
+  filter: a => { st.feedFilter = a; render(true); },
+  month: a => { st.seasonMonth = +a; render(true); }
+};
+
+document.addEventListener('click', e => {
+  if (e.target === sheet) { acts.close(); return; }
+  const b = e.target.closest('[data-act]');
+  if (!b || b.disabled) return;
+  const fn = acts[b.dataset.act];
+  if (fn) fn(b.dataset.arg);
+});
+document.addEventListener('change', e => {
+  if (e.target.id === 'arrive' || e.target.id === 'depart') {
+    st[e.target.id] = e.target.value;
+    st.seasonMonth = null;
+    const q = document.getElementById('qnote');
+    if (q) q.innerHTML = noteBox(saleNote(sale(st)));
+    save();
+  }
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && st.sheet) acts.close(); });
+window.addEventListener('hashchange', () => { const h = location.hash.slice(1); route = ROUTES.indexOf(h) >= 0 ? h : 'home'; st.sheet = null; render(); window.scrollTo(0, 0); });
+
+{ const h = location.hash.slice(1); route = ROUTES.indexOf(h) >= 0 ? h : 'home'; if (route === 'shop' && !st.hasList) route = 'list'; render(); }
+}
+</script>
+</body>
+</html>
