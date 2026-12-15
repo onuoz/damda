@@ -24,7 +24,7 @@ h1,h2,h3,p{margin:0}button,input{font:inherit;color:inherit}button{cursor:pointe
 .row{display:flex;align-items:center;gap:12px}.between{justify-content:space-between}.col{display:flex;flex-direction:column}
 .brand{display:flex;align-items:center;gap:8px;font-size:21px;font-weight:800;letter-spacing:-.5px}
 .seal{width:30px;height:30px;border-radius:8px;background:var(--acc);color:#fff;display:grid;place-items:center;font:18px/1 'Black Han Sans','IBM Plex Sans KR',sans-serif}
-.pill{min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line2);background:var(--card);font-size:14px;font-weight:700;display:inline-flex;align-items:center;gap:7px}
+.pill{white-space:nowrap;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line2);background:var(--card);font-size:14px;font-weight:700;display:inline-flex;align-items:center;gap:7px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px}
 .btn.sm{min-height:44px;font-size:14px;padding:0 16px;border-radius:999px}
 .feat{width:min(78vw,300px);padding:0;overflow:hidden;display:flex;flex-direction:column;text-align:left}
@@ -86,6 +86,35 @@ span.art{display:grid;place-items:center}
 :root[lang=ko] body{word-break:keep-all}
 .feat.sm{width:min(62vw,232px)}.feat.sm .b{padding:12px 14px 14px}
 .tipbox .from{display:block;margin-top:6px;font-size:12px;font-weight:700;color:var(--mute)}
+.nbrand,.nlang,.widebtn{display:none!important}
+.nbrand,.vbrand{align-items:center}
+@media (min-width:640px){
+#app{max-width:1180px;padding-top:64px}
+body[data-route=quiz] #app,body[data-route=shop] #app{padding-top:0}
+.view{padding:24px 32px 64px;gap:22px}
+#tabs{top:0;bottom:auto;border-top:0;border-bottom:1px solid var(--line);padding-bottom:0}
+#tabs div{max-width:1180px;padding:8px 24px;gap:4px;align-items:center}
+#tabs button{flex:none;flex-direction:row;min-height:46px;padding:0 14px;gap:8px;font-size:14px;border-radius:12px}
+#tabs button[aria-current=page]{background:var(--soft)}
+#tabs button svg{width:20px;height:20px}
+#tabs b{position:static;margin-left:2px}
+.nbrand{display:flex;gap:8px;font-size:20px;font-weight:800;letter-spacing:-.5px;margin-right:auto}
+.vbrand,.plang,.mobhead{display:none!important}
+.nbrand{display:flex!important}.nlang{display:inline-flex!important;margin-left:8px}.widebtn{display:inline-flex!important}
+.strip{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));overflow:visible;margin:0;padding:0;scroll-snap-type:none}
+.strip>*{width:auto!important}
+.strip.months{display:flex;flex-wrap:wrap}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px;align-items:start}
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.pair>*{height:100%}
+body[data-route=quiz] .view,body[data-route=shop] .view{max-width:640px;margin:0 auto}
+.sticky{bottom:24px;max-width:420px;margin:0 auto;width:100%}
+#sheet{align-items:center;padding:24px}
+#sheet>div{border-radius:28px;max-height:88dvh;max-width:520px}
+h1.page{font-size:34px}
+}
+.grid{display:flex;flex-direction:column;gap:18px}
+@media (min-width:640px){.grid{display:grid}}
 .say{width:100%;background:var(--soft);border-radius:18px;padding:14px 16px;display:flex;flex-direction:column;gap:12px;text-align:center}
 .say b{display:block;font-size:24px;font-weight:700}.say hr{border:0;height:1px;background:var(--line2);margin:0}
 </style>
@@ -250,7 +279,7 @@ const META = {
   daiso: { name: 'Daiso', name_ko: '다이소', tab: 'Daiso', tab_ko: '다이소', note: 'Everything here is ₩5,000 or less.', note_ko: '모든 제품이 5,000원 이하예요.', tip: 'Everything here is ₩5,000 or less, so grab extras for gifts.', tip_ko: '모든 제품이 5,000원 이하라 선물용으로 넉넉히 담아도 돼요.' }
 };
 // regions for the Foodie tab
-const REG = { jeju: ['Jeju', '제주'], gn: ['Busan & South Gyeongsang', '부산·경남'], jn: ['South Jeolla', '전남'], jb: ['North Jeolla', '전북'], gb: ['North Gyeongsang', '경북'], gw: ['Gangwon', '강원'], cn: ['South Chungcheong', '충남'], sd: ['Seoul & Incheon', '서울·인천'], any: ['Anywhere in Korea', '전국 어디서나'] };
+const REG = { jeju: ['Jeju', '제주'], gn: ['Busan & South Gyeongsang', '부산·경남'], jn: ['South Jeolla', '전남'], jb: ['North Jeolla', '전북'], gb: ['North Gyeongsang', '경북'], gw: ['Gangwon', '강원'], cn: ['South Chungcheong', '충남'], cb: ['North Chungcheong', '충북'], sd: ['Seoul & Incheon', '서울·인천'], any: ['Anywhere in Korea', '전국 어디서나'] };
 
 const esc = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const ymd = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
@@ -301,7 +330,7 @@ const SECS = ['food', 'fish', 'fruit'];
 const secName = s => ({ food: T('Food', '음식'), fish: T('Fish & seafood', '생선·해산물'), fruit: T('Fruit', '과일') })[s];
 const tipLabel = f => f.sec === 'fruit' ? T('How to pick', '고르는 법') : T('Order like a local', '이렇게 드세요');
 const tipBox = f => f.tip ? '<span class="tipbox"><b>' + tipLabel(f) + '</b>' + esc(tx(f, 'tip')) + (f.spot && f.reg !== 'any' ? '<span class="from">' + T('Best from ', '산지 ') + esc(tx(f, 'spot')) + '</span>' : '') + '</span>' : '';
-const langBtn = () => '<button type="button" class="pill lang" data-act="lang" lang="' + T('ko', 'en') + '" aria-label="' + T('한국어로 보기', 'View in English') + '">' + T('한국어', 'English') + '</button>';
+const langBtn = (cls) => '<button type="button" class="pill lang ' + (cls || 'plang') + '" data-act="lang" lang="' + T('ko', 'en') + '" aria-label="' + T('한국어로 보기', 'View in English') + '">' + T('한국어', 'English') + '</button>';
 
 const tile = (o, size) => {
   const box = 'width:' + size + 'px;height:' + size + 'px;background:' + o.tint;
@@ -446,7 +475,7 @@ const featCard = (f, ms, sm) => '<button type="button" class="card feat' + (sm ?
 
 // month picked on Eat and Foodie: your trip's first month unless you tapped another
 const pickMonth = () => { const sl = sale(st), tm = sl ? sl.months : []; return { tm, sel: st.seasonMonth == null ? (tm.length ? tm[0] : new Date().getMonth()) : st.seasonMonth }; };
-const monthChips = (sel, tm) => { const start = tm.length ? tm[0] : sel, out = []; for (let i = 0; i < 12; i++) { const m = (start + i) % 12; out.push('<button type="button" class="chip" style="min-height:40px" data-act="month" data-arg="' + m + '"' + pressed(m === sel) + '>' + (tm.indexOf(m) >= 0 ? '<span aria-label="' + T('your trip', '내 일정') + '" style="width:7px;height:7px;border-radius:4px;background:currentColor;opacity:.8"></span>' : '') + mon(m) + '</button>'); } return '<div class="strip" style="gap:8px">' + out.join('') + '</div>'; };
+const monthChips = (sel, tm) => { const start = tm.length ? tm[0] : sel, out = []; for (let i = 0; i < 12; i++) { const m = (start + i) % 12; out.push('<button type="button" class="chip" style="min-height:40px" data-act="month" data-arg="' + m + '"' + pressed(m === sel) + '>' + (tm.indexOf(m) >= 0 ? '<span aria-label="' + T('your trip', '내 일정') + '" style="width:7px;height:7px;border-radius:4px;background:currentColor;opacity:.8"></span>' : '') + mon(m) + '</button>'); } return '<div class="strip months" style="gap:8px">' + out.join('') + '</div>'; };
 const dishes = m => rankFoods([m]).filter(f => f.kind === 'dish');
 // the region with the most dishes in season, peak ones counting double; ties reshuffle daily
 function tripFor(m) {
@@ -475,14 +504,14 @@ V.home = () => {
   const foods = rankFoods(ms);
   const top = st.hasList ? '<button type="button" class="btn acc sm" data-act="go" data-arg="list">' + ico.bag + T('My list', '내 리스트') + ' · ' + list.length + '</button>' : '<button type="button" class="btn acc sm" data-act="quiz">' + T('Build my list', '리스트 만들기') + ico.arrow + '</button>';
   const big = sl && sl.big >= 0;
-  const rows = SECS.map(s => { const fs = foods.filter(f => f.sec === s); if (!fs.length) return ''; return '<div class="col" style="gap:8px"><div class="row between" style="align-items:baseline"><h2 class="sec">' + esc(secName(s)) + ' <span class="tiny" style="font-weight:700">' + fs.length + '</span></h2><button type="button" class="link" data-act="eatsec" data-arg="' + s + '">' + T('See all', '모두 보기') + '</button></div><div class="strip">' + fs.slice(0, 8).map(f => featCard(f, ms, true)).join('') + '</div></div>'; }).join('');
-  return '<div class="row between" style="gap:8px"><div class="brand"><span class="seal" aria-hidden="true">담</span>damda</div><div class="row" style="gap:8px">' + langBtn() + top + '</div></div>'
-    + '<section class="col" style="gap:16px"><div class="row between" style="align-items:flex-end;gap:10px"><div class="col" style="gap:2px"><span class="eyebrow">' + T('Eat like a local', '지금 뭐 먹지') + '</span><h1 class="page">' + T('In season now', '지금 제철') + '</h1></div><button type="button" class="pill" data-act="dates" aria-label="' + T('Trip dates ', '일정 ') + esc(sl ? sl.label : '') + '">' + ico.cal + esc(sl ? sl.label : T('Add dates', '날짜 넣기')) + '</button></div>'
+  const rows = SECS.map(s => { const all = foods.filter(f => f.sec === s), fs = all.filter(hasPhoto).concat(all.filter(f => !hasPhoto(f))); if (!fs.length) return ''; return '<div class="col" style="gap:8px"><div class="row between" style="align-items:baseline"><h2 class="sec">' + esc(secName(s)) + ' <span class="tiny" style="font-weight:700">' + fs.length + '</span></h2><button type="button" class="link" data-act="eatsec" data-arg="' + s + '">' + T('See all', '모두 보기') + '</button></div><div class="strip">' + fs.slice(0, 8).map(f => featCard(f, ms, true)).join('') + '</div></div>'; }).join('');
+  return '<div class="row between mobhead" style="gap:8px"><div class="brand vbrand"><span class="seal" aria-hidden="true">담</span>damda</div><div class="row" style="gap:8px;margin-left:auto">' + langBtn() + top + '</div></div>'
+    + '<section class="col" style="gap:16px"><div class="row between" style="align-items:flex-end;gap:10px"><div class="col" style="gap:2px"><span class="eyebrow">' + T('Eat like a local', '지금 뭐 먹지') + '</span><h1 class="page">' + T('In season now', '지금 제철') + '</h1></div><div class="row" style="gap:8px;flex:none">' + top.replace('btn acc sm', 'btn acc sm widebtn') + '<button type="button" class="pill" data-act="dates" aria-label="' + T('Trip dates ', '일정 ') + esc(sl ? sl.label : '') + '">' + ico.cal + esc(sl ? sl.label : T('Add dates', '날짜 넣기')) + '</button></div></div>'
     + rows + '</section>'
-    + tripCard(ms[0], 'trip')
+    + '<div class="pair">' + tripCard(ms[0], 'trip')
     + '<section class="card col" style="gap:12px"><div class="row between" style="align-items:baseline"><h2 class="sec">' + T('Sale radar', '세일 레이더') + '</h2><span class="tiny">' + esc(sl ? T('for ' + sl.label, sl.label + ' 기준') : T('for your trip', '내 일정 기준')) + '</span></div>'
     + '<div class="row"><div class="col" style="flex:1;gap:2px"><b style="font-size:15px">' + T('Olive Young Day', '올영데이') + '</b><span class="tiny">' + T('25th to 27th of every month', '매달 25일부터 27일까지') + '</span></div><span ' + on(sl && sl.oy) + (sl && sl.oy ? T('On your trip', '일정 중') : T('Not this trip', '이번엔 없음')) + '</span></div>'
-    + '<div class="row"><div class="col" style="flex:1;gap:2px"><b style="font-size:15px">' + T('Olive Young Sale', '올영세일') + '</b><span class="tiny">' + esc(big ? T('Usually the first week of ' + LM[sl.big], '보통 ' + lmon(sl.big) + ' 첫째 주') : T('4 big sales a year · next in ' + (sl ? sl.nextBig : 'early March'), '1년에 네 번 · 다음은 ' + (sl ? sl.nextBig : '3월 초'))) + '</span></div><span ' + on(big) + (big ? T('Maybe on your trip', '일정과 겹칠 수도') : T('Not this trip', '이번엔 없음')) + '</span></div></section>'
+    + '<div class="row"><div class="col" style="flex:1;gap:2px"><b style="font-size:15px">' + T('Olive Young Sale', '올영세일') + '</b><span class="tiny">' + esc(big ? T('Usually the first week of ' + LM[sl.big], '보통 ' + lmon(sl.big) + ' 첫째 주') : T('4 big sales a year · next in ' + (sl ? sl.nextBig : 'early March'), '1년에 네 번 · 다음은 ' + (sl ? sl.nextBig : '3월 초'))) + '</span></div><span ' + on(big) + (big ? T('Maybe on your trip', '일정과 겹칠 수도') : T('Not this trip', '이번엔 없음')) + '</span></div></section></div>'
     + '<section class="col" style="gap:8px"><div class="row between"><h2 class="sec">' + T('New &amp; now', '요즘 신상') + '</h2><button type="button" class="link" data-act="go" data-arg="new">' + T('See all', '모두 보기') + '</button></div><div class="strip">' + F.slice(0, 4).map(feedCard).join('') + '</div></section>'
     + '<p class="tiny">' + T('New launches checked Dec 13, 2026. Prices marked ≈ are rough guides.', '신상은 2026년 12월 13일 기준이에요. ≈ 표시 가격은 대략이에요.') + '</p>';
 };
@@ -529,7 +558,7 @@ V.list = () => {
     + '<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px"><div class="card col" style="padding:12px 14px;gap:2px"><span class="small mute" style="font-weight:700">' + T('Picks', '담은 개수') + '</span><b style="font-size:22px">' + list.length + '</b></div><div class="card col" style="padding:12px 14px;gap:2px"><span class="small mute" style="font-weight:700">' + T('Estimated total', '예상 합계') + '</span><b style="font-size:22px">' + (approx ? '≈ ' : '') + won(sum) + '</b></div></div>'
     + noteBox(saleNote(sl))
     + groups.map(g => '<section class="col" style="gap:10px"><div class="col" style="gap:2px"><div class="row between" style="align-items:baseline"><h2 class="sec">' + esc(tx(META[g[0]], 'name')) + '</h2><span class="small mute" style="font-weight:600">' + T(g[1].length + (g[1].length === 1 ? ' pick' : ' picks'), g[1].length + '개') + '</span></div><span class="tiny">' + esc(tx(META[g[0]], 'note')) + '</span></div>'
-      + g[1].map(p => '<article class="card item">' + tile(p, 56) + '<div class="col" style="flex:1;gap:3px"><h3 style="font-size:16px;font-weight:700;line-height:1.3;padding-right:30px">' + esc(nm(p)) + '</h3><span class="small mute"' + (isKo() ? '' : ' lang="ko"') + '>' + esc(isKo() ? p.en : p.ko) + '</span><p class="small" style="color:var(--ink2);margin-top:3px">' + esc(tx(p, 'why')) + '</p><div class="row" style="flex-wrap:wrap;gap:6px;margin-top:5px"><b style="font-size:15px">' + esc(priceLabel(p)) + '</b>' + tagsFor(p) + '</div></div><button type="button" class="x" data-act="remove" data-arg="' + p.id + '" aria-label="' + esc(T('Remove ' + p.en, p.ko + ' 빼기')) + '">' + ico.x + '</button></article>').join('')
+      + '<div class="grid">' + g[1].map(p => '<article class="card item">' + tile(p, 56) + '<div class="col" style="flex:1;gap:3px"><h3 style="font-size:16px;font-weight:700;line-height:1.3;padding-right:30px">' + esc(nm(p)) + '</h3><span class="small mute"' + (isKo() ? '' : ' lang="ko"') + '>' + esc(isKo() ? p.en : p.ko) + '</span><p class="small" style="color:var(--ink2);margin-top:3px">' + esc(tx(p, 'why')) + '</p><div class="row" style="flex-wrap:wrap;gap:6px;margin-top:5px"><b style="font-size:15px">' + esc(priceLabel(p)) + '</b>' + tagsFor(p) + '</div></div><button type="button" class="x" data-act="remove" data-arg="' + p.id + '" aria-label="' + esc(T('Remove ' + p.en, p.ko + ' 빼기')) + '">' + ico.x + '</button></article>').join('') + '</div>'
       + '</section>').join('')
     + (list.length ? '<div class="sticky"><button type="button" class="btn inv" data-act="shop" style="width:100%;box-shadow:0 8px 24px rgb(0 0 0/.2)">' + ico.bag + T('Start shopping mode', '쇼핑 모드 시작') + '</button></div>' : '<p class="lead">' + T('Your list is empty. Redo the questions or add items from New &amp; now.', '리스트가 비었어요. 질문에 다시 답하거나 요즘 신상에서 담아 보세요.') + '</p>')
     + '<p class="tiny">' + T('≈ means a rough price. Shelf prices and deals change.', '≈ 표시는 대략적인 가격이에요. 매장 가격과 행사는 바뀔 수 있어요.') + '</p>';
@@ -554,11 +583,11 @@ V.new = () => {
   const has = id => list.some(p => p.id === id);
   return '<div class="col" style="gap:4px"><div class="row between"><span class="eyebrow">' + T('Checked Dec 13, 2026', '2026년 12월 13일 기준') + '</span>' + langBtn() + '</div><h1 class="page">' + T('New &amp; now', '요즘 신상') + '</h1><p class="lead">' + T('Fresh launches and deals in Korean stores, checked every week.', '한국 매장의 신상과 할인 소식, 매주 확인해요.') + '</p></div>'
     + '<div class="strip" style="gap:8px">' + [['all', T('All', '전체')], ['cvs', T('Convenience', '편의점')], ['oy', T('Olive Young', '올리브영')], ['daiso', T('Daiso', '다이소')]].map(x => '<button type="button" class="chip" style="min-height:40px" data-act="filter" data-arg="' + x[0] + '"' + pressed(st.feedFilter === x[0]) + '>' + x[1] + '</button>').join('') + '</div>'
-    + F.filter(f => st.feedFilter === 'all' || f.filter === st.feedFilter).map(f => {
+    + '<div class="grid">' + F.filter(f => st.feedFilter === 'all' || f.filter === st.feedFilter).map(f => {
       const inl = f.product && has(f.product);
       const btn = f.product ? (inl ? '<button type="button" class="btn ghost" data-act="go" data-arg="list" style="color:var(--good-ink);background:var(--good);border-color:transparent">' + ico.check.replace(/20/g, '16') + T('In your list', '리스트에 있음') + '</button>' : '<button type="button" class="btn acc" style="min-height:44px;font-size:14px;border-radius:12px;padding:0 16px" data-act="add" data-arg="' + f.product + '">' + ico.plus + T('Add to list', '리스트에 담기') + '</button>') : '';
       return '<article class="card col" style="gap:10px"><div class="row" style="align-items:flex-start">' + tile(f, 56) + '<div class="col" style="flex:1;gap:3px"><div class="row" style="gap:8px;flex-wrap:wrap"><span class="small" style="font-weight:800">' + esc(tx(f, 'store')) + '</span><span class="tiny">' + esc(tx(f, 'date')) + '</span><span class="tag t-' + f.tone + '">' + esc(tx(f, 'tag')) + '</span></div><h3 style="font-size:17px;font-weight:800;line-height:1.3">' + esc(tx(f, 'title')) + '</h3>' + (isKo() ? '' : '<span class="ko small mute" lang="ko">' + esc(f.ko) + '</span>') + '</div></div><p style="font-size:15px;color:var(--ink2)">' + esc(tx(f, 'desc')) + '</p><div class="row between" style="min-height:44px"><b>' + esc(tx(f, 'price')) + '</b>' + btn + '</div></article>';
-    }).join('');
+    }).join('') + '</div>';
 };
 
 V.eat = () => {
@@ -571,7 +600,7 @@ V.eat = () => {
     + '<div class="seg">' + SECS.map(s => '<button type="button" data-act="eatsec2" data-arg="' + s + '"' + pressed(s === sec) + '>' + esc(s === 'fish' ? T('Seafood', '생선·해산물') : secName(s)) + ' <span style="opacity:.6">' + all.filter(f => f.sec === s).length + '</span></button>').join('') + '</div>'
     + '<div class="row between" style="align-items:baseline"><h2 class="sec">' + T(secName(sec) + ' in season in ' + LM[sel], lmon(sel) + ' 제철 ' + secName(sec)) + '</h2><span class="tiny">' + (tm.indexOf(sel) >= 0 ? T('During your trip', '내 일정 중') : T('Dot marks your trip', '점은 내 일정이에요')) + '</span></div>'
     + (foods.length ? '' : '<p class="lead">' + T('Nothing in this section peaks this month. Try another month.', '이번 달엔 이 칸에 제철인 게 없어요. 다른 달을 눌러 보세요.') + '</p>')
-    + foods.map(f => '<article class="card col" style="gap:10px">' + art(f, ' ph') + '<div class="col" style="gap:4px"><span class="row" style="gap:6px;flex-wrap:wrap">' + foodTags(f, [sel]) + '<span class="tiny">' + seasonLine(f) + '</span></span><h3 style="font-size:18px;font-weight:800;line-height:1.3">' + esc(nm(f)) + '</h3>' + (isKo() ? '' : '<span class="ko" lang="ko" style="font-size:15px;font-weight:600;color:var(--ink2)">' + esc(f.ko) + '</span>') + '</div><p style="font-size:15px;color:var(--ink2)">' + esc(tx(f, 'desc')) + '</p>' + tipBox(f) + '<div class="row between"><span class="row small mute" style="align-items:flex-start;gap:6px;flex:1">' + ico.pin + esc(tx(f, 'where')) + '</span><button type="button" class="btn ghost" style="color:var(--acc-ink);flex:none" data-act="food" data-arg="' + f.id + '">' + (isKo() ? '자세히' : ico.chat + 'Show staff') + '</button></div>' + credit(f) + '</article>').join('')
+    + '<div class="grid">' + foods.map(f => '<article class="card col" style="gap:10px">' + art(f, ' ph') + '<div class="col" style="gap:4px"><span class="row" style="gap:6px;flex-wrap:wrap">' + foodTags(f, [sel]) + '<span class="tiny">' + seasonLine(f) + '</span></span><h3 style="font-size:18px;font-weight:800;line-height:1.3">' + esc(nm(f)) + '</h3>' + (isKo() ? '' : '<span class="ko" lang="ko" style="font-size:15px;font-weight:600;color:var(--ink2)">' + esc(f.ko) + '</span>') + '</div><p style="font-size:15px;color:var(--ink2)">' + esc(tx(f, 'desc')) + '</p>' + tipBox(f) + '<div class="row between"><span class="row small mute" style="align-items:flex-start;gap:6px;flex:1">' + ico.pin + esc(tx(f, 'where')) + '</span><button type="button" class="btn ghost" style="color:var(--acc-ink);flex:none" data-act="food" data-arg="' + f.id + '">' + (isKo() ? '자세히' : ico.chat + 'Show staff') + '</button></div>' + credit(f) + '</article>').join('') + '</div>'
     + (sec === 'fruit' ? '' : '<button type="button" class="card xlink" data-act="go" data-arg="foodie"><span class="col" style="gap:2px;flex:1"><b style="font-size:15px">' + T('Into food? Try Foodie', '미식가라면 미식 탭으로') + '</b><span class="small mute">' + T('Restaurant dishes by region, with how locals order them.', '식당 제철 메뉴를 산지별로, 주문 팁까지 모았어요.') + '</span></span>' + ico.arrow + '</button>');
 };
 
@@ -581,13 +610,13 @@ V.foodie = () => {
   const view = st.foodieView === 'region' ? 'region' : 'dish';
   let body = '';
   if (view === 'dish') {
-    body = list.map(f => dishCard(f, sel)).join('');
+    body = '<div class="grid">' + list.map(f => dishCard(f, sel)).join('') + '</div>';
   } else {
     const by = {};
     list.forEach(f => { (by[f.reg] = by[f.reg] || []).push(f); });
     const regs = Object.keys(by).sort((a, b) => ((a === 'any') - (b === 'any')) || (by[b].length - by[a].length) || (hash(a + today) - hash(b + today)));
-    body = regs.map(r => '<section class="card col" style="gap:4px;padding:14px 16px"><div class="row between" style="align-items:baseline;margin-bottom:4px"><h2 class="sec">' + esc(regName(r)) + '</h2><span class="tiny">' + T(by[r].length + (by[r].length === 1 ? ' dish' : ' dishes'), by[r].length + '개') + '</span></div>'
-      + by[r].map(f => '<button type="button" class="row rrow" data-act="food" data-arg="' + f.id + '">' + tile(f, 52) + '<span class="col" style="flex:1;gap:2px"><b style="font-size:16px;line-height:1.3">' + esc(nm(f)) + '</b><span class="small mute">' + esc(tx(f, 'spot')) + '</span></span>' + (isPeak(f, [sel]) ? peakTag() : '') + '</button>').join('') + '</section>').join('');
+    body = '<div class="grid">' + regs.map(r => '<section class="card col" style="gap:4px;padding:14px 16px"><div class="row between" style="align-items:baseline;margin-bottom:4px"><h2 class="sec">' + esc(regName(r)) + '</h2><span class="tiny">' + T(by[r].length + (by[r].length === 1 ? ' dish' : ' dishes'), by[r].length + '개') + '</span></div>'
+      + by[r].map(f => '<button type="button" class="row rrow" data-act="food" data-arg="' + f.id + '">' + tile(f, 52) + '<span class="col" style="flex:1;gap:2px"><b style="font-size:16px;line-height:1.3">' + esc(nm(f)) + '</b><span class="small mute">' + esc(tx(f, 'spot')) + '</span></span>' + (isPeak(f, [sel]) ? peakTag() : '') + '</button>').join('') + '</section>').join('') + '</div>';
   }
   return '<div class="col" style="gap:4px"><div class="row between"><span class="eyebrow">' + T('For food lovers', '미식가를 위한') + '</span>' + langBtn() + '</div><h1 class="page">' + T('Foodie', '제철 미식') + '</h1><p class="lead">' + T('Seasonal restaurant dishes only, with where they come from and how locals order them.', '식당에서 먹는 제철 메뉴만 모았어요. 어디서 먹어야 하는지, 어떻게 시켜야 하는지까지.') + '</p></div>'
     + monthChips(sel, tm)
@@ -628,7 +657,7 @@ function render(keepScroll) {
   document.body.dataset.route = route;
   view.innerHTML = V[route]();
   const n = st.hasList ? buildList(st).length : 0;
-  nav.innerHTML = [['home', T('Home', '홈')], ['new', T('New', '신상')], ['eat', T('Eat', '제철')], ['foodie', T('Foodie', '미식')], ['list', T('My list', '내 리스트')]].map(x => '<button type="button" data-act="go" data-arg="' + x[0] + '"' + (x[0] === route ? ' aria-current="page"' : '') + '><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + tabIco[x[0]] + '</svg>' + x[1] + (x[0] === 'list' && n ? '<b>' + n + '</b>' : '') + '</button>').join('');
+  nav.innerHTML = '<span class="nbrand" aria-hidden="true"><span class="seal">담</span>damda</span>' + [['home', T('Home', '홈')], ['new', T('New', '신상')], ['eat', T('Eat', '제철')], ['foodie', T('Foodie', '미식')], ['list', T('My list', '내 리스트')]].map(x => '<button type="button" data-act="go" data-arg="' + x[0] + '"' + (x[0] === route ? ' aria-current="page"' : '') + '><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + tabIco[x[0]] + '</svg>' + x[1] + (x[0] === 'list' && n ? '<b>' + n + '</b>' : '') + '</button>').join('') + langBtn('nlang');
   document.getElementById('tabs').setAttribute('aria-label', T('Main', '메뉴'));
   const html = sheetHtml();
   box.innerHTML = html;
@@ -672,7 +701,7 @@ const acts = {
   close: () => { st.sheet = null; render(true); if (lastFocus && document.body.contains(lastFocus)) lastFocus.focus(); },
   filter: a => { st.feedFilter = a; render(true); },
   month: a => { st.seasonMonth = +a; render(true); },
-  lang: () => { st.lang = isKo() ? 'en' : 'ko'; render(true); const b = view.querySelector('[data-act=lang]'); if (b) b.focus(); },
+  lang: () => { st.lang = isKo() ? 'en' : 'ko'; render(true); const b = [...document.querySelectorAll('[data-act=lang]')].filter(x => x.offsetParent)[0]; if (b) b.focus(); },
   fview: a => { st.foodieView = a; render(true); },
   eatsec: a => { st.eatSec = a; st.seasonMonth = null; go('eat'); },
   eatsec2: a => { st.eatSec = a; render(true); },
