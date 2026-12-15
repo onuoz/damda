@@ -7,10 +7,14 @@ Answer four quick questions and damda builds a short list across Olive Young, co
 - **My list** · about 10 picks, sorted store by store, with a reason for each
 - **Shopping mode** · check items off, see what you've spent
 - **New & now** · new launches and deals in Korean stores
-- **Eat** · seasonal Korean food by month
+- **Eat** · seasonal Korean food by month, from street snacks to fruit
+- **Foodie** · seasonal restaurant dishes only, by dish or by region, with where they come from, how locals order them and a food trip pick for each month
+- **English / 한국어** · switch the whole app with one tap
 - **Show staff** · big Korean names plus ready-made phrases
 
 One static `index.html`, no build step. Served with GitHub Pages.
+
+Seasonal food data lives in `tools/foods.js`. After editing it, run `node tools/build-foods.js` to write it into `index.html`.
 
 Prices marked ≈ are rough guides. Product drawings are illustrations, not brand images.
 
@@ -30,6 +34,7 @@ Food photos are from [Wikimedia Commons](https://commons.wikimedia.org), used un
 - Cold noodles · [source](https://commons.wikimedia.org/wiki/File:%EC%9C%A1%EC%A0%84_%EB%AC%BC%EB%83%89%EB%A9%B4.jpg) · Hj03064 · CC BY-SA 4.0
 - Cold raw fish soup · [source](https://commons.wikimedia.org/wiki/File:Jeonbok-mulhoe.jpg) · 사람냄새 · CC BY 2.0 kr
 - Croaker · [source](https://commons.wikimedia.org/wiki/File:Korean_cuisine-Mineo_Sashimi_Mokpo_South_Korea_(1).jpg) · Mar del Este · CC BY-SA 4.0
+- Fermented skate trio · [source](https://commons.wikimedia.org/wiki/File:Hongeo.jpg) · 자유로 · CC BY 2.0 kr
 - Fish cake skewers · [source](https://commons.wikimedia.org/wiki/File:Street_eomuk.jpg) · travel oriented · CC BY-SA 2.0
 - Fish-shaped bread · [source](https://commons.wikimedia.org/wiki/File:%ED%95%9C%EA%B5%AD%EA%B8%B0%ED%96%89_%EA%B9%80%EC%9E%A5_%EC%9D%8C%EC%8B%9D_%EB%B6%95%EC%96%B4%EB%B9%B5.jpg) · EBS (Korea Educational Broadcasting System) · CC BY 4.0
 - Fresh kimchi with bossam · [source](https://commons.wikimedia.org/wiki/File:Bossam_and_jokbal.jpg) · Jungyeon Min · CC0
@@ -39,24 +44,31 @@ Food photos are from [Wikimedia Commons](https://commons.wikimedia.org), used un
 - Gwamegi · [source](https://commons.wikimedia.org/wiki/File:Gwamegi.jpg) · Hyeon-Jeong Suk · CC BY 2.0
 - Hairtail · [source](https://commons.wikimedia.org/wiki/File:Galchi-gui_1.jpg) · anokarina · CC BY-SA 2.0
 - Hotteok · [source](https://commons.wikimedia.org/wiki/File:Hotteok_2.jpg) · Sandra Vallaure · CC BY 2.0
+- Jeju squid mulhoe · [source](https://commons.wikimedia.org/wiki/File:Korean_cuisine-Hanchi_mulhoe-Sliced_raw_mitra_squid_and_vegetables_in_cold_and_spicy_soup-01.jpg) · SEEMS · CC BY-SA 3.0
 - Jeju tangerines · [source](https://commons.wikimedia.org/wiki/File:Dekopon.jpg) · Laitr Keiows · CC BY-SA 3.0
 - King prawns · [source](https://commons.wikimedia.org/wiki/File:Daeha-jjim.jpg) · 뚱표아빠의 세상사는 이야기 · CC BY 4.0
 - Korean melon · [source](https://commons.wikimedia.org/wiki/File:Golden_melons.jpg) · Fumikas Sagisavas · CC0
+- Loach soup · [source](https://commons.wikimedia.org/wiki/File:Chueo-tang_1.jpg) · chomjong · CC BY 2.0
+- Mackerel sashimi · [source](https://commons.wikimedia.org/wiki/File:Korean_cuisine-Godeungeo_hoe-Sliced_raw_mackerel-01.jpg) · SEEMS · CC BY-SA 3.0
 - Oysters · [source](https://commons.wikimedia.org/wiki/File:Korean.cuisine-Hoe-02.jpg) · LWY · CC BY 2.0
 - Peaches · [source](https://commons.wikimedia.org/wiki/File:2019-07-01_20_31_43_Peaches_purchased_from_a_Giant_Supermarket_in_the_Franklin_Farm_section_of_Oak_Hill,_Fairfax_County,_Virginia.jpg) · Famartin · CC BY-SA 4.0
 - Persimmons · [source](https://commons.wikimedia.org/wiki/File:Dried_persimmons_(12322821584).jpg) · coniferconifer · CC BY 2.0
+- Pike conger shabu shabu · [source](https://commons.wikimedia.org/wiki/File:Yubiki_Hamo_with_Plum_Sauce,_edamame_and_conch_slices_on_the_side.jpg) · Zheng Zhou · CC BY-SA 4.0
 - Pine mushrooms · [source](https://commons.wikimedia.org/wiki/File:2014.11.15_matsutake.jpg) · Jamesqjacobs · CC BY-SA 4.0
 - Potato pancake · [source](https://commons.wikimedia.org/wiki/File:Korean_potato_pancake-Gamjajeon-02.jpg) · ~Nisa · CC BY-SA 2.0
 - Red bean porridge · [source](https://commons.wikimedia.org/wiki/File:Patjuk.jpg) · wizdata · CC0
 - Rice cake soup · [source](https://commons.wikimedia.org/wiki/File:Tteokguk.jpg) · soscs · CC0
 - Roasted chestnuts · [source](https://commons.wikimedia.org/wiki/File:Caldarroste.jpg) · Razzairpina · CC BY-SA 3.0
 - Roasted sweet potato · [source](https://commons.wikimedia.org/wiki/File:Gungoguma_drum_can_(sweet_potato_roaster).jpg) · 국립국어원 · CC BY-SA 2.0 kr
+- Sailfin sandfish · [source](https://commons.wikimedia.org/wiki/File:Fried_hatahata.jpg) · Totti · CC BY-SA 4.0
 - Sea squirt · [source](https://commons.wikimedia.org/wiki/File:Halocynthia_roretzi-Sea_pineapples_at_Tsukiji_Market-01.jpg) · bifyu · CC BY-SA 2.0
 - Seaweed fulvescens soup · [source](https://commons.wikimedia.org/wiki/File:Maesaengi_(Capsosiphon_fulvescens).jpg) · 사람냄새 · CC BY 2.0 kr
 - Shine Muscat grapes · [source](https://commons.wikimedia.org/wiki/File:%E3%82%B7%E3%83%A3%E3%82%A4%E3%83%B3%E3%83%9E%E3%82%B9%E3%82%AB%E3%83%83%E3%83%88.jpg) · 黒崎一男 · CC BY-SA 4.0
 - Small octopus · [source](https://commons.wikimedia.org/wiki/File:Nakji-bokkeum.jpg) · 박家상민 · CC BY 4.0
 - Snow crab · [source](https://commons.wikimedia.org/wiki/File:640x427-Crab-Alaska-Snow-NOAAFisheries.png) · NOAA Fisheries · Public domain
 - Songpyeon · [source](https://commons.wikimedia.org/wiki/File:Songpyeon.jpg) · wizdata · CC0
+- Spanish mackerel sashimi · [source](https://commons.wikimedia.org/wiki/File:Scomberomorus_niphonius_on_sale_in_China.jpg) · Micromesistius · CC BY-SA 3.0
+- Spring anchovies · [source](https://commons.wikimedia.org/wiki/File:Namhae_Seafood_Mukbang_Tour_Day2_02.jpg) · Republic of Korea (KOCIS) · CC BY-SA 2.0
 - Spring greens · [source](https://commons.wikimedia.org/wiki/File:Chopped_naengi_(Capsella_bursa-pastoris).jpg) · 경빈마마 · CC BY 4.0
 - Steamed buns · [source](https://commons.wikimedia.org/wiki/File:%E8%B1%86%E6%B2%99%E5%A4%A7%E5%8C%85.jpg) · Sean Chiu · CC BY-SA 4.0
 - Steamed corn · [source](https://commons.wikimedia.org/wiki/File:Steamed_corn_on_the_cob_in_Moran_Market.jpg) · Motoko C. K. · CC BY 4.0
