@@ -7,7 +7,7 @@ Answer four quick questions and damda builds a short list across Olive Young, co
 - **My list** · about 10 picks, sorted store by store, with a reason for each
 - **Shopping mode** · check items off, see what you've spent
 - **New & now** · new launches and deals in Korean stores
-- **Eat** · seasonal Korean food by month, from street snacks to fruit
+- **Eat** · what is in season each month, in three sections: food, fish and seafood, and fruit (with where it grows and how to pick it)
 - **Foodie** · seasonal restaurant dishes only, by dish or by region, with where they come from, how locals order them and a food trip pick for each month
 - **English / 한국어** · switch the whole app with one tap
 - **Show staff** · big Korean names plus ready-made phrases
@@ -35,6 +35,7 @@ Food photos are from [Wikimedia Commons](https://commons.wikimedia.org), used un
 - Cold raw fish soup · [source](https://commons.wikimedia.org/wiki/File:Jeonbok-mulhoe.jpg) · 사람냄새 · CC BY 2.0 kr
 - Croaker · [source](https://commons.wikimedia.org/wiki/File:Korean_cuisine-Mineo_Sashimi_Mokpo_South_Korea_(1).jpg) · Mar del Este · CC BY-SA 4.0
 - Fermented skate trio · [source](https://commons.wikimedia.org/wiki/File:Hongeo.jpg) · 자유로 · CC BY 2.0 kr
+- Figs · [source](https://commons.wikimedia.org/wiki/File:Fresh_figs_on_a_deep_dish.jpg) · Maor X · CC BY-SA 4.0
 - Fish cake skewers · [source](https://commons.wikimedia.org/wiki/File:Street_eomuk.jpg) · travel oriented · CC BY-SA 2.0
 - Fish-shaped bread · [source](https://commons.wikimedia.org/wiki/File:%ED%95%9C%EA%B5%AD%EA%B8%B0%ED%96%89_%EA%B9%80%EC%9E%A5_%EC%9D%8C%EC%8B%9D_%EB%B6%95%EC%96%B4%EB%B9%B5.jpg) · EBS (Korea Educational Broadcasting System) · CC BY 4.0
 - Fresh kimchi with bossam · [source](https://commons.wikimedia.org/wiki/File:Bossam_and_jokbal.jpg) · Jungyeon Min · CC0
@@ -43,13 +44,15 @@ Food photos are from [Wikimedia Commons](https://commons.wikimedia.org), used un
 - Grilled eel · [source](https://commons.wikimedia.org/wiki/File:Jangeo-gui_2.jpg) · mino park · CC0
 - Gwamegi · [source](https://commons.wikimedia.org/wiki/File:Gwamegi.jpg) · Hyeon-Jeong Suk · CC BY 2.0
 - Hairtail · [source](https://commons.wikimedia.org/wiki/File:Galchi-gui_1.jpg) · anokarina · CC BY-SA 2.0
+- Hallabong and friends · [source](https://commons.wikimedia.org/wiki/File:Dekopon.jpg) · Laitr Keiows · CC BY-SA 3.0
 - Hotteok · [source](https://commons.wikimedia.org/wiki/File:Hotteok_2.jpg) · Sandra Vallaure · CC BY 2.0
 - Jeju squid mulhoe · [source](https://commons.wikimedia.org/wiki/File:Korean_cuisine-Hanchi_mulhoe-Sliced_raw_mitra_squid_and_vegetables_in_cold_and_spicy_soup-01.jpg) · SEEMS · CC BY-SA 3.0
-- Jeju tangerines · [source](https://commons.wikimedia.org/wiki/File:Dekopon.jpg) · Laitr Keiows · CC BY-SA 3.0
+- Jeju tangerines · [source](https://commons.wikimedia.org/wiki/File:Citrus_unshiu-unshu_mikan-2.jpg) · Tomomarusan · CC BY 2.5
 - King prawns · [source](https://commons.wikimedia.org/wiki/File:Daeha-jjim.jpg) · 뚱표아빠의 세상사는 이야기 · CC BY 4.0
 - Korean melon · [source](https://commons.wikimedia.org/wiki/File:Golden_melons.jpg) · Fumikas Sagisavas · CC0
 - Loach soup · [source](https://commons.wikimedia.org/wiki/File:Chueo-tang_1.jpg) · chomjong · CC BY 2.0
 - Mackerel sashimi · [source](https://commons.wikimedia.org/wiki/File:Korean_cuisine-Godeungeo_hoe-Sliced_raw_mackerel-01.jpg) · SEEMS · CC BY-SA 3.0
+- Mugwort rice cake · [source](https://commons.wikimedia.org/wiki/File:Ssuk-beomuri_2.jpg) · Korea.net (KOCIS) · CC BY-SA 2.0
 - Oysters · [source](https://commons.wikimedia.org/wiki/File:Korean.cuisine-Hoe-02.jpg) · LWY · CC BY 2.0
 - Peaches · [source](https://commons.wikimedia.org/wiki/File:2019-07-01_20_31_43_Peaches_purchased_from_a_Giant_Supermarket_in_the_Franklin_Farm_section_of_Oak_Hill,_Fairfax_County,_Virginia.jpg) · Famartin · CC BY-SA 4.0
 - Persimmons · [source](https://commons.wikimedia.org/wiki/File:Dried_persimmons_(12322821584).jpg) · coniferconifer · CC BY 2.0
@@ -69,6 +72,7 @@ Food photos are from [Wikimedia Commons](https://commons.wikimedia.org), used un
 - Songpyeon · [source](https://commons.wikimedia.org/wiki/File:Songpyeon.jpg) · wizdata · CC0
 - Spanish mackerel sashimi · [source](https://commons.wikimedia.org/wiki/File:Scomberomorus_niphonius_on_sale_in_China.jpg) · Micromesistius · CC BY-SA 3.0
 - Spring anchovies · [source](https://commons.wikimedia.org/wiki/File:Namhae_Seafood_Mukbang_Tour_Day2_02.jpg) · Republic of Korea (KOCIS) · CC BY-SA 2.0
+- Spring cabbage salad · [source](https://commons.wikimedia.org/wiki/File:Bomdong_cabbage.jpg) · semizzang · CC BY 4.0
 - Spring greens · [source](https://commons.wikimedia.org/wiki/File:Chopped_naengi_(Capsella_bursa-pastoris).jpg) · 경빈마마 · CC BY 4.0
 - Steamed buns · [source](https://commons.wikimedia.org/wiki/File:%E8%B1%86%E6%B2%99%E5%A4%A7%E5%8C%85.jpg) · Sean Chiu · CC BY-SA 4.0
 - Steamed corn · [source](https://commons.wikimedia.org/wiki/File:Steamed_corn_on_the_cob_in_Moran_Market.jpg) · Motoko C. K. · CC BY 4.0
@@ -76,3 +80,4 @@ Food photos are from [Wikimedia Commons](https://commons.wikimedia.org), used un
 - Watermelon · [source](https://commons.wikimedia.org/wiki/File:Watermelon_slice,_May_2024.jpg) · Ralff Nestor Nacor · CC BY-SA 4.0
 - Webfoot octopus · [source](https://commons.wikimedia.org/wiki/File:Octopus_ocellatus_(suckers).jpg) · 松岡明芳 · Public domain
 - Yellowtail sashimi · [source](https://commons.wikimedia.org/wiki/File:%EB%B0%A9%EC%96%B4%ED%9A%8C.jpg) · P.YEJI · CC BY-SA 4.0
+- Yuja citron · [source](https://commons.wikimedia.org/wiki/File:Yuzu_oranges_(6459456959).jpg) · Nikita · CC BY 2.0
