@@ -116,6 +116,7 @@ h1.page{font-size:34px}
 .grid{display:flex;flex-direction:column;gap:18px}
 @media (min-width:640px){.grid{display:grid}}
 .pairs{display:flex;flex-direction:column;gap:6px;text-align:left;width:100%}
+.htab{min-height:40px;padding:0 14px;font-size:15px;font-weight:800}
 .pchip{display:inline-flex;align-items:center;min-height:30px;padding:0 11px;border-radius:999px;background:var(--soft);font-size:13px;font-weight:700;color:var(--ink2)}
 .pchip.linked{color:var(--acc-ink);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 .say{width:100%;background:var(--soft);border-radius:18px;padding:14px 16px;display:flex;flex-direction:column;gap:12px;text-align:center}
@@ -335,7 +336,7 @@ const tabIco = {
 const failed = {};
 const hasPhoto = o => !!o.photo && !failed[o.id];
 
-const defaults = () => ({ lang: /^ko\b/i.test((navigator.languages && navigator.languages[0]) || navigator.language || '') ? 'ko' : 'en', step: 1, arrive: dayOff(0), depart: dayOff(6), who: 'both', interests: { skincare: true, makeup: true, snacks: true, daiso: true }, skin: 'dry', concerns: { dryness: true, dullness: true }, budget: '200', hasList: false, manualOnly: false, removed: {}, added: {}, checked: {}, storeTab: 'oy', feedFilter: 'all', seasonMonth: null, foodieView: 'dish', eatSec: 'food', sheet: null });
+const defaults = () => ({ lang: /^ko\b/i.test((navigator.languages && navigator.languages[0]) || navigator.language || '') ? 'ko' : 'en', step: 1, arrive: dayOff(0), depart: dayOff(6), who: 'both', interests: { skincare: true, makeup: true, snacks: true, daiso: true }, skin: 'dry', concerns: { dryness: true, dullness: true }, budget: '200', hasList: false, manualOnly: false, removed: {}, added: {}, checked: {}, storeTab: 'oy', feedFilter: 'all', seasonMonth: null, foodieView: 'dish', eatSec: 'food', homeSec: 'fish', sheet: null });
 let st = defaults();
 try { const saved = JSON.parse(localStorage.getItem('damda.v1') || 'null'); if (saved && typeof saved === 'object') st = Object.assign(st, saved, { step: 1, sheet: null }); } catch (e) {}
 if (st.lang !== 'ko') st.lang = 'en';
@@ -533,7 +534,14 @@ V.home = () => {
   const foods = rankFoods(ms);
   const top = st.hasList ? '<button type="button" class="btn acc sm" data-act="go" data-arg="list">' + ico.bag + T('My list', '내 리스트') + ' · ' + list.length + '</button>' : '<button type="button" class="btn acc sm" data-act="quiz">' + T('Build my list', '리스트 만들기') + ico.arrow + '</button>';
   const big = sl && sl.big >= 0;
-  const rows = SECS.map(s => { const all = foods.filter(f => f.sec === s), fs = all.filter(hasPhoto).concat(all.filter(f => !hasPhoto(f))); if (!fs.length) return ''; return '<div class="col" style="gap:8px"><div class="row between" style="align-items:baseline"><h2 class="sec">' + esc(secName(s)) + ' <span class="tiny" style="font-weight:700">' + fs.length + '</span></h2><button type="button" class="link" data-act="eatsec" data-arg="' + s + '">' + T('See all', '모두 보기') + '</button></div><div class="strip">' + fs.slice(0, 8).map(f => featCard(f, ms, true)).join('') + '</div></div>'; }).join('');
+  // food always on top; fish and fruit share one tabbed row
+  const secFoods = s => { const all = foods.filter(f => f.sec === s); return all.filter(hasPhoto).concat(all.filter(f => !hasPhoto(f))); };
+  const strip = fs => '<div class="strip">' + fs.slice(0, 8).map(f => featCard(f, ms, true)).join('') + '</div>';
+  const food = secFoods('food');
+  const tabs = ['fish', 'fruit'].filter(s => secFoods(s).length);
+  const hs = tabs.indexOf(st.homeSec) >= 0 ? st.homeSec : tabs[0];
+  const rows = (food.length ? '<div class="col" style="gap:8px"><div class="row between" style="align-items:baseline"><h2 class="sec">' + esc(secName('food')) + ' <span class="tiny" style="font-weight:700">' + food.length + '</span></h2><button type="button" class="link" data-act="eatsec" data-arg="food">' + T('See all', '모두 보기') + '</button></div>' + strip(food) + '</div>' : '')
+    + (hs ? '<div class="col" style="gap:10px"><div class="row between" style="gap:8px"><div class="row" role="tablist" style="gap:8px;flex-wrap:wrap">' + tabs.map(s => '<button type="button" role="tab" class="chip htab" data-act="homesec" data-arg="' + s + '"' + pressed(s === hs) + ' aria-selected="' + (s === hs) + '">' + esc(secName(s)) + ' <span style="opacity:.6;font-weight:700">' + secFoods(s).length + '</span></button>').join('') + '</div><button type="button" class="link" data-act="eatsec" data-arg="' + hs + '">' + T('See all', '모두 보기') + '</button></div><div role="tabpanel">' + strip(secFoods(hs)) + '</div></div>' : '');
   return '<div class="row between mobhead" style="gap:8px"><div class="brand vbrand"><span class="seal" aria-hidden="true">담</span>damda</div><div class="row" style="gap:8px;margin-left:auto">' + langBtn() + top + '</div></div>'
     + '<section class="col" style="gap:16px"><div class="row between" style="align-items:flex-end;gap:10px"><div class="col" style="gap:2px"><span class="eyebrow">' + T('Eat like a local', '지금 뭐 먹지') + '</span><h1 class="page">' + T('In season now', '지금 제철') + '</h1></div><div class="row" style="gap:8px;flex:none">' + top.replace('btn acc sm', 'btn acc sm widebtn') + '<button type="button" class="pill" data-act="dates" aria-label="' + T('Trip dates ', '일정 ') + esc(sl ? sl.label : '') + '">' + ico.cal + esc(sl ? sl.label : T('Add dates', '날짜 넣기')) + '</button></div></div>'
     + rows + '</section>'
@@ -735,6 +743,7 @@ const acts = {
   fview: a => { st.foodieView = a; render(true); },
   eatsec: a => { st.eatSec = a; st.seasonMonth = null; go('eat'); },
   eatsec2: a => { st.eatSec = a; render(true); },
+  homesec: a => { st.homeSec = a; render(true); },
   byregion: () => { st.foodieView = 'region'; render(true); },
   trip: () => { const sl = sale(st); st.seasonMonth = sl ? sl.months[0] : null; st.foodieView = 'region'; go('foodie'); }
 };
