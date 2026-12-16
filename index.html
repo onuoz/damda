@@ -119,6 +119,15 @@ h1.page{font-size:34px}
 .grid{display:flex;flex-direction:column;gap:18px}
 @media (min-width:640px){.grid{display:grid}}
 .pairs{display:flex;flex-direction:column;gap:6px;text-align:left;width:100%}
+.pcard{position:relative;display:block;width:min(44vw,190px);aspect-ratio:1/1;padding:0;overflow:hidden;text-align:left}
+.pcard .art{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;object-fit:cover;transition:transform .25s ease}
+.pcard:hover .art{transform:scale(1.04)}
+.pcard::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgb(0 0 0/.75),rgb(0 0 0/0) 52%);pointer-events:none}
+.pcard .pbadges{position:absolute;top:8px;left:8px;right:8px;display:flex;gap:4px;flex-wrap:wrap;z-index:1}
+.pcard .pname{position:absolute;left:12px;right:12px;bottom:11px;z-index:1;display:flex;flex-direction:column;gap:1px;color:#fff}
+.pcard .pname b{font-size:17px;line-height:1.25;text-shadow:0 1px 3px rgb(0 0 0/.45)}
+.pcard .pname span{font-size:13px;font-weight:600;opacity:.85}
+@media (min-width:640px){.pcard{width:auto}.pcard .pname b{font-size:18px}}
 .mini{width:148px;padding:0;overflow:hidden;display:flex;flex-direction:column;text-align:left}
 .mini .art{aspect-ratio:1/1}
 .mini .b{padding:10px 12px 12px;display:flex;flex-direction:column;gap:4px}
@@ -129,13 +138,13 @@ h1.page{font-size:34px}
 .subpanel .chip:not([aria-pressed=true]){background:var(--card)}
 h2.sec.big{font-size:22px}
 @media (min-width:640px){
-.strip.bigs{grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}
+.strip.bigs{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
 .strip.bigs>:nth-child(n+9){display:none}
 .subpanel .strip.minis{grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:10px;margin:0;padding:0}
 .strip.minis>:nth-child(n+13){display:none}
 .subpanel{padding:20px}
 }
-@media (min-width:1100px){.strip.bigs>:nth-child(n+9){display:flex}}
+
 .htab{min-height:40px;padding:0 14px;font-size:15px;font-weight:800}
 .pchip{display:inline-flex;align-items:center;min-height:30px;padding:0 11px;border-radius:999px;background:var(--soft);font-size:13px;font-weight:700;color:var(--ink2)}
 .pchip.linked{color:var(--acc-ink);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
@@ -523,6 +532,8 @@ const seasonLine = f => T('Season ', '제철 ') + esc(monthRange(f.months)) + (f
 const nameBlock = (o, size) => '<b style="font-size:' + size + 'px;line-height:1.25">' + esc(nm(o)) + '</b>' + (isKo() ? '' : '<span class="ko" lang="ko" style="font-size:' + (size - 3) + 'px;font-weight:600;color:var(--ink2)">' + esc(o.ko) + '</span>');
 const featCard = (f, ms, sm) => '<button type="button" class="card feat' + (sm ? ' sm' : '') + '" data-act="food" data-arg="' + f.id + '">' + art(f) + '<span class="b"><span class="row" style="gap:6px;flex-wrap:wrap;min-height:22px">' + foodTags(f, ms) + '</span>' + nameBlock(f, sm ? 16 : 19) + '<span class="tiny" style="font-weight:700">' + seasonLine(f) + '</span>' + '<span class="small mute clamp">' + esc(tx(f, 'desc')) + '</span></span></button>';
 
+// photo-first card for the seasonal food row: the photo fills the card, the name sits on it
+const photoCard = (f, ms) => '<button type="button" class="card pcard" data-act="food" data-arg="' + f.id + '">' + art(f) + '<span class="pbadges">' + (isPeak(f, ms) ? '<span class="tag t-new">' + T('Peak now', '지금 절정') + '</span>' : '') + (f.tag ? '<span class="tag t-award">' + esc(tx(f, 'tag')) + '</span>' : '') + '</span><span class="pname"><b>' + esc(nm(f)) + '</b>' + (isKo() ? '' : '<span lang="ko">' + esc(f.ko) + '</span>') + '</span></button>';
 // small square card for the fruit and seafood tabs on home
 const miniCard = (f, ms) => '<button type="button" class="card mini" data-act="food" data-arg="' + f.id + '">' + art(f) + '<span class="b"><b class="clamp">' + esc(nm(f)) + '</b><span class="season">' + T('In season ', '제철 ') + esc(monthRange(f.months)) + '</span>' + (isPeak(f, ms) ? '<span class="tag t-new" style="align-self:flex-start">' + T('Peak now', '지금 절정') + '</span>' : '') + '</span></button>';
 // month picked on Eat and Foodie: your trip's first month unless you tapped another
@@ -561,7 +572,7 @@ V.home = () => {
   const food = secFoods('food');
   const tabs = ['fruit', 'fish'].filter(s => secFoods(s).length);
   const hs = tabs.indexOf(st.homeTab) >= 0 ? st.homeTab : tabs[0];
-  const rows = (food.length ? '<div class="col" style="gap:10px"><div class="row between" style="align-items:baseline"><h2 class="sec big">' + esc(T('Seasonal food', '제철 음식')) + ' <span class="tiny" style="font-weight:700">' + food.length + '</span></h2><button type="button" class="link" data-act="eatsec" data-arg="food">' + T('See all', '모두 보기') + '</button></div><div class="strip bigs">' + food.slice(0, 10).map(f => featCard(f, ms, true)).join('') + '</div></div>' : '')
+  const rows = (food.length ? '<div class="col" style="gap:10px"><div class="row between" style="align-items:baseline"><h2 class="sec big">' + esc(T('Seasonal food', '제철 음식')) + ' <span class="tiny" style="font-weight:700">' + food.length + '</span></h2><button type="button" class="link" data-act="eatsec" data-arg="food">' + T('See all', '모두 보기') + '</button></div><div class="strip bigs">' + food.slice(0, 8).map(f => photoCard(f, ms)).join('') + '</div></div>' : '')
     + (hs ? '<div class="subpanel"><div class="row between" style="gap:8px;align-items:flex-end"><div class="col" style="gap:8px"><span class="eyebrow">' + T('Also in season', '이것도 지금이 철') + '</span><div class="row" role="tablist" style="gap:8px;flex-wrap:wrap">' + tabs.map(s => '<button type="button" role="tab" class="chip htab" data-act="homesec" data-arg="' + s + '"' + pressed(s === hs) + ' aria-selected="' + (s === hs) + '">' + esc(secName(s)) + ' <span style="opacity:.6;font-weight:700">' + secFoods(s).length + '</span></button>').join('') + '</div></div><button type="button" class="link" data-act="eatsec" data-arg="' + hs + '">' + T('See all', '모두 보기') + '</button></div><div role="tabpanel" class="strip minis">' + secFoods(hs).slice(0, 12).map(f => miniCard(f, ms)).join('') + '</div></div>' : '');
   return '<div class="row between mobhead" style="gap:8px"><div class="brand vbrand"><span class="seal" aria-hidden="true">담</span>damda</div><div class="row" style="gap:8px;margin-left:auto">' + langBtn() + top + '</div></div>'
     + '<section class="col" style="gap:16px"><div class="row between" style="align-items:flex-end;gap:10px"><div class="col" style="gap:2px"><span class="eyebrow">' + T('Eat like a local', '지금 뭐 먹지') + '</span><h1 class="page">' + T('In season now', '지금 제철') + '</h1></div><div class="row" style="gap:8px;flex:none">' + top.replace('btn acc sm', 'btn acc sm widebtn') + '<button type="button" class="pill" data-act="dates" aria-label="' + T('Trip dates ', '일정 ') + esc(sl ? sl.label : '') + '">' + ico.cal + esc(sl ? sl.label : T('Add dates', '날짜 넣기')) + '</button></div></div>'
