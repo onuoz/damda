@@ -116,6 +116,22 @@ h1.page{font-size:34px}
 .grid{display:flex;flex-direction:column;gap:18px}
 @media (min-width:640px){.grid{display:grid}}
 .pairs{display:flex;flex-direction:column;gap:6px;text-align:left;width:100%}
+.mini{width:148px;padding:0;overflow:hidden;display:flex;flex-direction:column;text-align:left}
+.mini .art{aspect-ratio:1/1}
+.mini .b{padding:10px 12px 12px;display:flex;flex-direction:column;gap:4px}
+.mini b{font-size:15px;line-height:1.3}
+.mini .season{font-size:13px;font-weight:700;color:var(--acc-ink)}
+.subpanel{background:var(--soft);border-radius:24px;padding:16px;display:flex;flex-direction:column;gap:14px;overflow:hidden}
+.subpanel .strip{margin:0 -16px;padding:0 16px 4px}
+.subpanel .chip:not([aria-pressed=true]){background:var(--card)}
+h2.sec.big{font-size:22px}
+@media (min-width:640px){
+.strip.bigs{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+.strip.bigs>:nth-child(n+7){display:none}
+.subpanel .strip.minis{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));margin:0;padding:0}
+.strip.minis>:nth-child(n+13){display:none}
+.subpanel{padding:20px}
+}
 .htab{min-height:40px;padding:0 14px;font-size:15px;font-weight:800}
 .pchip{display:inline-flex;align-items:center;min-height:30px;padding:0 11px;border-radius:999px;background:var(--soft);font-size:13px;font-weight:700;color:var(--ink2)}
 .pchip.linked{color:var(--acc-ink);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
@@ -336,11 +352,11 @@ const tabIco = {
 const failed = {};
 const hasPhoto = o => !!o.photo && !failed[o.id];
 
-const defaults = () => ({ lang: /^ko\b/i.test((navigator.languages && navigator.languages[0]) || navigator.language || '') ? 'ko' : 'en', step: 1, arrive: dayOff(0), depart: dayOff(6), who: 'both', interests: { skincare: true, makeup: true, snacks: true, daiso: true }, skin: 'dry', concerns: { dryness: true, dullness: true }, budget: '200', hasList: false, manualOnly: false, removed: {}, added: {}, checked: {}, storeTab: 'oy', feedFilter: 'all', seasonMonth: null, foodieView: 'dish', eatSec: 'food', homeSec: 'fish', sheet: null });
+const defaults = () => ({ lang: /^ko\b/i.test((navigator.languages && navigator.languages[0]) || navigator.language || '') ? 'ko' : 'en', step: 1, arrive: dayOff(0), depart: dayOff(6), who: 'both', interests: { skincare: true, makeup: true, snacks: true, daiso: true }, skin: 'dry', concerns: { dryness: true, dullness: true }, budget: '200', hasList: false, manualOnly: false, removed: {}, added: {}, checked: {}, storeTab: 'oy', feedFilter: 'all', seasonMonth: null, foodieView: 'dish', eatSec: 'food', homeTab: 'fruit', sheet: null });
 let st = defaults();
 try { const saved = JSON.parse(localStorage.getItem('damda.v1') || 'null'); if (saved && typeof saved === 'object') st = Object.assign(st, saved, { step: 1, sheet: null }); } catch (e) {}
 if (st.lang !== 'ko') st.lang = 'en';
-const save = () => { try { const keep = Object.assign({}, st); delete keep.sheet; localStorage.setItem('damda.v1', JSON.stringify(keep)); } catch (e) {} };
+const save = () => { try { const keep = Object.assign({}, st); delete keep.sheet; delete keep.homeTab; delete keep.homeSec; localStorage.setItem('damda.v1', JSON.stringify(keep)); } catch (e) {} };
 
 // language helpers: T('English', '한국어'), tx(o, 'desc') picks desc_ko in Korean
 const isKo = () => st.lang === 'ko';
@@ -352,7 +368,7 @@ const lmon = m => T(LM[m], (m + 1) + '월');
 const priceLabel = p => (p.exact ? '' : '≈ ') + won(p.price) + (p.unit ? ' ' + tx(p, 'unit') : '');
 const credit = o => hasPhoto(o) && o.credit ? '<a class="credit" href="' + esc(o.creditUrl) + '" target="_blank" rel="noopener">' + T('Photo', '사진') + ' · ' + esc(o.credit) + '</a>' : '';
 const regName = r => T(REG[r][0], REG[r][1]);
-const SECS = ['food', 'fish', 'fruit'];
+const SECS = ['food', 'fruit', 'fish'];
 const secName = s => ({ food: T('Food', '음식'), fish: T('Fish & seafood', '생선·해산물'), fruit: T('Fruit', '과일') })[s];
 // classic sides; a chip links to another card when its Korean name matches one
 const pairRow = f => f.pair ? '<span class="pairs"><span class="tiny" style="font-weight:800">' + T('Goes well with', '같이 먹으면 좋아요') + '</span><span class="row" style="gap:6px;flex-wrap:wrap">' + tx(f, 'pair').map((p, i) => { const t = FD.find(x => x.ko === f.pair_ko[i] && x.id !== f.id); return t ? '<span class="pchip linked" role="link" tabindex="0" data-act="food" data-arg="' + t.id + '">' + esc(p) + '</span>' : '<span class="pchip">' + esc(p) + '</span>'; }).join('') + '</span></span>' : '';
@@ -501,8 +517,10 @@ const peakTag = () => '<span class="tag t-new">' + T('Peak now', '지금 절정'
 const foodTags = (f, ms) => (isPeak(f, ms) ? peakTag() : '') + (f.tag ? '<span class="tag t-award">' + esc(tx(f, 'tag')) + '</span>' : '');
 const seasonLine = f => T('Season ', '제철 ') + esc(monthRange(f.months)) + (f.peak && monthRange(f.peak) !== monthRange(f.months) ? T(' · best ', ' · 절정 ') + esc(monthRange(f.peak)) : '');
 const nameBlock = (o, size) => '<b style="font-size:' + size + 'px;line-height:1.25">' + esc(nm(o)) + '</b>' + (isKo() ? '' : '<span class="ko" lang="ko" style="font-size:' + (size - 3) + 'px;font-weight:600;color:var(--ink2)">' + esc(o.ko) + '</span>');
-const featCard = (f, ms, sm) => '<button type="button" class="card feat' + (sm ? ' sm' : '') + '" data-act="food" data-arg="' + f.id + '">' + art(f) + '<span class="b"><span class="row" style="gap:6px;flex-wrap:wrap;min-height:22px">' + foodTags(f, ms) + '</span>' + nameBlock(f, sm ? 17 : 18) + '<span class="small mute clamp">' + esc(tx(f, 'desc')) + '</span></span></button>';
+const featCard = (f, ms, sm) => '<button type="button" class="card feat' + (sm ? ' sm' : '') + '" data-act="food" data-arg="' + f.id + '">' + art(f) + '<span class="b"><span class="row" style="gap:6px;flex-wrap:wrap;min-height:22px">' + foodTags(f, ms) + '</span>' + nameBlock(f, sm ? 17 : 19) + '<span class="tiny" style="font-weight:700">' + seasonLine(f) + '</span>' + '<span class="small mute clamp">' + esc(tx(f, 'desc')) + '</span></span></button>';
 
+// small square card for the fruit and seafood tabs on home
+const miniCard = (f, ms) => '<button type="button" class="card mini" data-act="food" data-arg="' + f.id + '">' + art(f) + '<span class="b"><b class="clamp">' + esc(nm(f)) + '</b><span class="season">' + T('In season ', '제철 ') + esc(monthRange(f.months)) + '</span>' + (isPeak(f, ms) ? '<span class="tag t-new" style="align-self:flex-start">' + T('Peak now', '지금 절정') + '</span>' : '') + '</span></button>';
 // month picked on Eat and Foodie: your trip's first month unless you tapped another
 const pickMonth = () => { const sl = sale(st), tm = sl ? sl.months : []; return { tm, sel: st.seasonMonth == null ? (tm.length ? tm[0] : new Date().getMonth()) : st.seasonMonth }; };
 const monthChips = (sel, tm) => { const start = tm.length ? tm[0] : sel, out = []; for (let i = 0; i < 12; i++) { const m = (start + i) % 12; out.push('<button type="button" class="chip" style="min-height:40px" data-act="month" data-arg="' + m + '"' + pressed(m === sel) + '>' + (tm.indexOf(m) >= 0 ? '<span aria-label="' + T('your trip', '내 일정') + '" style="width:7px;height:7px;border-radius:4px;background:currentColor;opacity:.8"></span>' : '') + mon(m) + '</button>'); } return '<div class="strip months" style="gap:8px">' + out.join('') + '</div>'; };
@@ -534,14 +552,13 @@ V.home = () => {
   const foods = rankFoods(ms);
   const top = st.hasList ? '<button type="button" class="btn acc sm" data-act="go" data-arg="list">' + ico.bag + T('My list', '내 리스트') + ' · ' + list.length + '</button>' : '<button type="button" class="btn acc sm" data-act="quiz">' + T('Build my list', '리스트 만들기') + ico.arrow + '</button>';
   const big = sl && sl.big >= 0;
-  // food always on top; fish and fruit share one tabbed row
+  // food is the main row; fruit and seafood sit below in a tabbed panel with smaller cards
   const secFoods = s => { const all = foods.filter(f => f.sec === s); return all.filter(hasPhoto).concat(all.filter(f => !hasPhoto(f))); };
-  const strip = fs => '<div class="strip">' + fs.slice(0, 8).map(f => featCard(f, ms, true)).join('') + '</div>';
   const food = secFoods('food');
-  const tabs = ['fish', 'fruit'].filter(s => secFoods(s).length);
-  const hs = tabs.indexOf(st.homeSec) >= 0 ? st.homeSec : tabs[0];
-  const rows = (food.length ? '<div class="col" style="gap:8px"><div class="row between" style="align-items:baseline"><h2 class="sec">' + esc(secName('food')) + ' <span class="tiny" style="font-weight:700">' + food.length + '</span></h2><button type="button" class="link" data-act="eatsec" data-arg="food">' + T('See all', '모두 보기') + '</button></div>' + strip(food) + '</div>' : '')
-    + (hs ? '<div class="col" style="gap:10px"><div class="row between" style="gap:8px"><div class="row" role="tablist" style="gap:8px;flex-wrap:wrap">' + tabs.map(s => '<button type="button" role="tab" class="chip htab" data-act="homesec" data-arg="' + s + '"' + pressed(s === hs) + ' aria-selected="' + (s === hs) + '">' + esc(secName(s)) + ' <span style="opacity:.6;font-weight:700">' + secFoods(s).length + '</span></button>').join('') + '</div><button type="button" class="link" data-act="eatsec" data-arg="' + hs + '">' + T('See all', '모두 보기') + '</button></div><div role="tabpanel">' + strip(secFoods(hs)) + '</div></div>' : '');
+  const tabs = ['fruit', 'fish'].filter(s => secFoods(s).length);
+  const hs = tabs.indexOf(st.homeTab) >= 0 ? st.homeTab : tabs[0];
+  const rows = (food.length ? '<div class="col" style="gap:10px"><div class="row between" style="align-items:baseline"><h2 class="sec big">' + esc(T('Seasonal food', '제철 음식')) + ' <span class="tiny" style="font-weight:700">' + food.length + '</span></h2><button type="button" class="link" data-act="eatsec" data-arg="food">' + T('See all', '모두 보기') + '</button></div><div class="strip bigs">' + food.slice(0, 8).map(f => featCard(f, ms)).join('') + '</div></div>' : '')
+    + (hs ? '<div class="subpanel"><div class="row between" style="gap:8px;align-items:flex-end"><div class="col" style="gap:8px"><span class="eyebrow">' + T('Also in season', '이것도 지금이 철') + '</span><div class="row" role="tablist" style="gap:8px;flex-wrap:wrap">' + tabs.map(s => '<button type="button" role="tab" class="chip htab" data-act="homesec" data-arg="' + s + '"' + pressed(s === hs) + ' aria-selected="' + (s === hs) + '">' + esc(secName(s)) + ' <span style="opacity:.6;font-weight:700">' + secFoods(s).length + '</span></button>').join('') + '</div></div><button type="button" class="link" data-act="eatsec" data-arg="' + hs + '">' + T('See all', '모두 보기') + '</button></div><div role="tabpanel" class="strip minis">' + secFoods(hs).slice(0, 12).map(f => miniCard(f, ms)).join('') + '</div></div>' : '');
   return '<div class="row between mobhead" style="gap:8px"><div class="brand vbrand"><span class="seal" aria-hidden="true">담</span>damda</div><div class="row" style="gap:8px;margin-left:auto">' + langBtn() + top + '</div></div>'
     + '<section class="col" style="gap:16px"><div class="row between" style="align-items:flex-end;gap:10px"><div class="col" style="gap:2px"><span class="eyebrow">' + T('Eat like a local', '지금 뭐 먹지') + '</span><h1 class="page">' + T('In season now', '지금 제철') + '</h1></div><div class="row" style="gap:8px;flex:none">' + top.replace('btn acc sm', 'btn acc sm widebtn') + '<button type="button" class="pill" data-act="dates" aria-label="' + T('Trip dates ', '일정 ') + esc(sl ? sl.label : '') + '">' + ico.cal + esc(sl ? sl.label : T('Add dates', '날짜 넣기')) + '</button></div></div>'
     + rows + '</section>'
@@ -743,7 +760,7 @@ const acts = {
   fview: a => { st.foodieView = a; render(true); },
   eatsec: a => { st.eatSec = a; st.seasonMonth = null; go('eat'); },
   eatsec2: a => { st.eatSec = a; render(true); },
-  homesec: a => { st.homeSec = a; render(true); },
+  homesec: a => { st.homeTab = a; render(true); },
   byregion: () => { st.foodieView = 'region'; render(true); },
   trip: () => { const sl = sale(st); st.seasonMonth = sl ? sl.months[0] : null; st.foodieView = 'region'; go('foodie'); }
 };
