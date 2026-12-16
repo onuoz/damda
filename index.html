@@ -84,7 +84,10 @@ span.art{display:grid;place-items:center}
 .xlink{width:100%;display:flex;align-items:center;gap:12px;text-align:left;padding:14px 16px;color:var(--ink)}.xlink svg{color:var(--acc-ink);flex:none}
 .fbox{width:100%;display:flex;flex-direction:column;gap:8px;text-align:left}
 :root[lang=ko] body{word-break:keep-all}
-.feat.sm{width:min(62vw,232px)}.feat.sm .b{padding:12px 14px 14px}
+.feat.sm{width:min(56vw,210px)}
+.feat.sm .art{aspect-ratio:3/2}
+.feat.sm .b>.row{min-height:0!important}
+.feat.sm .clamp{font-size:13px;line-height:1.4}.feat.sm .b{padding:10px 12px 12px;gap:3px}
 .tipbox .from{display:block;margin-top:6px;font-size:12px;font-weight:700;color:var(--mute)}
 .nbrand,.nlang,.widebtn{display:none!important}
 .nbrand,.vbrand{align-items:center}
@@ -126,12 +129,13 @@ h1.page{font-size:34px}
 .subpanel .chip:not([aria-pressed=true]){background:var(--card)}
 h2.sec.big{font-size:22px}
 @media (min-width:640px){
-.strip.bigs{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
-.strip.bigs>:nth-child(n+7){display:none}
-.subpanel .strip.minis{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));margin:0;padding:0}
+.strip.bigs{grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}
+.strip.bigs>:nth-child(n+9){display:none}
+.subpanel .strip.minis{grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:10px;margin:0;padding:0}
 .strip.minis>:nth-child(n+13){display:none}
 .subpanel{padding:20px}
 }
+@media (min-width:1100px){.strip.bigs>:nth-child(n+9){display:flex}}
 .htab{min-height:40px;padding:0 14px;font-size:15px;font-weight:800}
 .pchip{display:inline-flex;align-items:center;min-height:30px;padding:0 11px;border-radius:999px;background:var(--soft);font-size:13px;font-weight:700;color:var(--ink2)}
 .pchip.linked{color:var(--acc-ink);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
@@ -517,7 +521,7 @@ const peakTag = () => '<span class="tag t-new">' + T('Peak now', '지금 절정'
 const foodTags = (f, ms) => (isPeak(f, ms) ? peakTag() : '') + (f.tag ? '<span class="tag t-award">' + esc(tx(f, 'tag')) + '</span>' : '');
 const seasonLine = f => T('Season ', '제철 ') + esc(monthRange(f.months)) + (f.peak && monthRange(f.peak) !== monthRange(f.months) ? T(' · best ', ' · 절정 ') + esc(monthRange(f.peak)) : '');
 const nameBlock = (o, size) => '<b style="font-size:' + size + 'px;line-height:1.25">' + esc(nm(o)) + '</b>' + (isKo() ? '' : '<span class="ko" lang="ko" style="font-size:' + (size - 3) + 'px;font-weight:600;color:var(--ink2)">' + esc(o.ko) + '</span>');
-const featCard = (f, ms, sm) => '<button type="button" class="card feat' + (sm ? ' sm' : '') + '" data-act="food" data-arg="' + f.id + '">' + art(f) + '<span class="b"><span class="row" style="gap:6px;flex-wrap:wrap;min-height:22px">' + foodTags(f, ms) + '</span>' + nameBlock(f, sm ? 17 : 19) + '<span class="tiny" style="font-weight:700">' + seasonLine(f) + '</span>' + '<span class="small mute clamp">' + esc(tx(f, 'desc')) + '</span></span></button>';
+const featCard = (f, ms, sm) => '<button type="button" class="card feat' + (sm ? ' sm' : '') + '" data-act="food" data-arg="' + f.id + '">' + art(f) + '<span class="b"><span class="row" style="gap:6px;flex-wrap:wrap;min-height:22px">' + foodTags(f, ms) + '</span>' + nameBlock(f, sm ? 16 : 19) + '<span class="tiny" style="font-weight:700">' + seasonLine(f) + '</span>' + '<span class="small mute clamp">' + esc(tx(f, 'desc')) + '</span></span></button>';
 
 // small square card for the fruit and seafood tabs on home
 const miniCard = (f, ms) => '<button type="button" class="card mini" data-act="food" data-arg="' + f.id + '">' + art(f) + '<span class="b"><b class="clamp">' + esc(nm(f)) + '</b><span class="season">' + T('In season ', '제철 ') + esc(monthRange(f.months)) + '</span>' + (isPeak(f, ms) ? '<span class="tag t-new" style="align-self:flex-start">' + T('Peak now', '지금 절정') + '</span>' : '') + '</span></button>';
@@ -557,7 +561,7 @@ V.home = () => {
   const food = secFoods('food');
   const tabs = ['fruit', 'fish'].filter(s => secFoods(s).length);
   const hs = tabs.indexOf(st.homeTab) >= 0 ? st.homeTab : tabs[0];
-  const rows = (food.length ? '<div class="col" style="gap:10px"><div class="row between" style="align-items:baseline"><h2 class="sec big">' + esc(T('Seasonal food', '제철 음식')) + ' <span class="tiny" style="font-weight:700">' + food.length + '</span></h2><button type="button" class="link" data-act="eatsec" data-arg="food">' + T('See all', '모두 보기') + '</button></div><div class="strip bigs">' + food.slice(0, 8).map(f => featCard(f, ms)).join('') + '</div></div>' : '')
+  const rows = (food.length ? '<div class="col" style="gap:10px"><div class="row between" style="align-items:baseline"><h2 class="sec big">' + esc(T('Seasonal food', '제철 음식')) + ' <span class="tiny" style="font-weight:700">' + food.length + '</span></h2><button type="button" class="link" data-act="eatsec" data-arg="food">' + T('See all', '모두 보기') + '</button></div><div class="strip bigs">' + food.slice(0, 10).map(f => featCard(f, ms, true)).join('') + '</div></div>' : '')
     + (hs ? '<div class="subpanel"><div class="row between" style="gap:8px;align-items:flex-end"><div class="col" style="gap:8px"><span class="eyebrow">' + T('Also in season', '이것도 지금이 철') + '</span><div class="row" role="tablist" style="gap:8px;flex-wrap:wrap">' + tabs.map(s => '<button type="button" role="tab" class="chip htab" data-act="homesec" data-arg="' + s + '"' + pressed(s === hs) + ' aria-selected="' + (s === hs) + '">' + esc(secName(s)) + ' <span style="opacity:.6;font-weight:700">' + secFoods(s).length + '</span></button>').join('') + '</div></div><button type="button" class="link" data-act="eatsec" data-arg="' + hs + '">' + T('See all', '모두 보기') + '</button></div><div role="tabpanel" class="strip minis">' + secFoods(hs).slice(0, 12).map(f => miniCard(f, ms)).join('') + '</div></div>' : '');
   return '<div class="row between mobhead" style="gap:8px"><div class="brand vbrand"><span class="seal" aria-hidden="true">담</span>damda</div><div class="row" style="gap:8px;margin-left:auto">' + langBtn() + top + '</div></div>'
     + '<section class="col" style="gap:16px"><div class="row between" style="align-items:flex-end;gap:10px"><div class="col" style="gap:2px"><span class="eyebrow">' + T('Eat like a local', '지금 뭐 먹지') + '</span><h1 class="page">' + T('In season now', '지금 제철') + '</h1></div><div class="row" style="gap:8px;flex:none">' + top.replace('btn acc sm', 'btn acc sm widebtn') + '<button type="button" class="pill" data-act="dates" aria-label="' + T('Trip dates ', '일정 ') + esc(sl ? sl.label : '') + '">' + ico.cal + esc(sl ? sl.label : T('Add dates', '날짜 넣기')) + '</button></div></div>'
