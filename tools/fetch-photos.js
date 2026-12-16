@@ -42,6 +42,21 @@ const get = (url, hops = 0) => new Promise((resolve, reject) => {
     }
     await sleep(1500);
   }
+  // product photos
+  const ppFile = path.join(__dirname, 'product-photos.js');
+  const pp = require(ppFile);
+  for (const [id, o] of Object.entries(pp)) {
+    if (!o.photo || !/^https:\/\//.test(o.photo)) continue;
+    const rel = 'img/p-' + id + (/\.png$/i.test(o.photo) ? '.png' : '.jpg');
+    let buf = null;
+    for (let tries = 0; tries < 3 && !buf; tries++) {
+      try { buf = await get(o.photo); } catch (e) { if (tries === 2) failed.push(id + ' ' + e.message); else await sleep(5000 * (tries + 1)); }
+    }
+    if (buf) { fs.writeFileSync(path.join(root, rel), buf); o.src = o.photo; o.photo = rel; saved++; }
+    await sleep(1500);
+  }
+  const ppSrc = fs.readFileSync(ppFile, 'utf8');
+  fs.writeFileSync(ppFile, ppSrc.slice(0, ppSrc.indexOf('module.exports')) + 'module.exports = ' + JSON.stringify(pp, null, 2) + ';\n');
   const src = fs.readFileSync(foodsFile, 'utf8');
   const head = src.slice(0, src.indexOf('module.exports'));
   fs.writeFileSync(foodsFile, head + 'module.exports = [\n' + foods.map(o => '  ' + JSON.stringify(o)).join(',\n') + '\n];\n');
