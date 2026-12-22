@@ -24,9 +24,31 @@ const get = (url, hops = 0) => new Promise((resolve, reject) => {
 });
 
 (async () => {
-  fs.mkdirSync(path.join(root, 'img'), { recursive: true });
   let saved = 0;
   const failed = [];
+  fs.mkdirSync(path.join(root, 'img'), { recursive: true });
+  // entries that name a Commons file ("commons": "File name.jpg") get their photo address,
+  // license and author from the Commons API; only free licenses are accepted
+  const FREE = /^(CC0|Public domain|PD|CC BY(-SA)? (2\.0|2\.5|3\.0|4\.0)( kr)?)$/i;
+  for (const f of foods) {
+    if (!f.commons || f.photo) continue;
+    try {
+      const api = 'https://commons.wikimedia.org/w/api.php?action=query&format=json&prop=imageinfo&iiprop=url|extmetadata&iiurlwidth=500&titles=' + encodeURIComponent('File:' + f.commons);
+      const data = JSON.parse((await get(api)).toString());
+      const page = Object.values(data.query.pages)[0];
+      const ii = page.imageinfo && page.imageinfo[0];
+      if (!ii) { failed.push(f.id + ' not found'); continue; }
+      const em = ii.extmetadata || {};
+      const lic = ((em.LicenseShortName || {}).value || '').trim();
+      if (!FREE.test(lic)) { failed.push(f.id + ' license ' + lic); continue; }
+      const who = ((em.Artist || {}).value || '').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim().replace(/^by /, '').replace(/ at Flickr.*$/, '').replace(/ from .*$/, '') || page.title.replace('File:', '');
+      f.photo = (ii.thumburl || ii.url).replace('https://thumb.wikimedia.org/', 'https://upload.wikimedia.org/').split('?')[0];
+      f.credit = who + ' · ' + lic;
+      f.creditUrl = ii.descriptionurl;
+      delete f.commons;
+    } catch (e) { failed.push(f.id + ' ' + e.message); }
+    await sleep(1000);
+  }
   for (const f of foods) {
     if (!f.photo || !/^https:\/\//.test(f.photo)) continue;
     const rel = 'img/' + f.id + (/\.png$/i.test(f.photo) ? '.png' : '.jpg');
